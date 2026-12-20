@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Peixoto 2014: hierarchical block structures and high-resolution model selection in large networks"
+  description: >-
+    A Lean 4 formalization of Tiago P. Peixoto, "Hierarchical Block Structures and High-Resolution
+    Model Selection in Large Networks" (Phys. Rev. X 4, 011047, 2014), which models a network by a
+    nested hierarchy of stochastic block models and selects the hierarchy by minimum description
+    length.
+
+
+    Proved: the description length of the nested model (the exact entropies of each level, the
+    partition description length and its counting interpretation, its bounds by the entropy of the
+    block sizes); the recovery of the flat model at the hierarchy {B, 1} and min Sigma <= min
+    Sigma_{L=1}; the degree-corrected comparison with Poisson degrees and the Kullback-Leibler form
+    of its difference otherwise; the planted partition facts; the exact change of the description
+    length when two small isolated blocks merge; Eq. (12), B* proportional to N / ln N, for Eq. (11)
+    as printed and for the exact description length of the regular hierarchy, with the exact
+    expansion of the latter; the reachability of every hierarchy by the moves of the algorithm and
+    the locality of a resize; Bayesian model selection with flat Dirichlet priors, which gives
+    exactly the flat description length; the dense integrated likelihood and its asymptotics; the
+    variation of information; and the directed counts and closed forms of Appendix C. The counts of
+    graphs with given block counts are proved from the collection's library NetworkScience, and
+    the closed forms of their logarithms from the formalization of Peixoto 2012
+    (lean4-peixoto2012), except the bound on Eq. (1), which is proved here by Peixoto 2012's
+    argument.
+
+
+    The change of the description length under the merge (after Fig. 3), the coefficients of
+    Eq. (11) and the second term of Eq. (A8) are false as printed and are proved in corrected form,
+    with theorems that the printed forms differ. The empirical results, the statements without
+    precise content, the detectability threshold of the nested planted partition and the sparse
+    degree-corrected entropies as approximations are not formalized.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["physics.soc-ph", "physics.data-an", "stat.ML"]
+  msc2020: ["62H30", "05C80", "94A17", "62F15", "05C82", "91D30"]
+
+sources:
+  - title: "Hierarchical Block Structures and High-Resolution Model Selection in Large Networks"
+    authors:
+      - "Tiago P. Peixoto"
+    id: "doi:10.1103/PhysRevX.4.011047"
+    type: "article"
+    location: "Physical Review X 4, 011047 (2014); arXiv:1310.4377"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Entropy of stochastic blockmodel ensembles"
+    authors:
+      - "Tiago P. Peixoto"
+    id: "doi:10.1103/PhysRevE.85.056122"
+    type: "article"
+    location: "Physical Review E 85, 056122 (2012)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "lean4-peixoto2012"
+    relationship: "other"
+    note: >-
+      The formalization of Peixoto 2012, whose closed forms of the logarithms of the numbers of
+      graphs with given block counts this formalization uses.
+  - id: "lean4-karrer2011"
+    relationship: "other"
+    note: >-
+      The formalization of Karrer and Newman 2011, which uses the same Dirichlet integral, in
+      NetworkScience.
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is formalized and proved, except those listed at the end
+    of this paragraph: its
+    equations (1)-(12), (A1)-(A11), (B1), (C1)-(C4), (C8)-(C10) and the claims of its running text,
+    footnotes and appendices, the approximations as explicit bounds or limits. The change of the
+    description length under the merge of two small blocks, Eq. (11) and the second term of Eq. (A8)
+    are proved in corrected form; Eq. (12) is proved for Eq. (11) as printed and for the exact
+    description length, for every average degree above 2. The sparse degree-corrected entropies
+    (2), (C5)-(C7) are used as closed forms and not formalized as approximations, since Peixoto 2012
+    gives no rigorous derivation of them. The detectability threshold of the nested planted
+    partition (Section IV), which the paper takes from spectral methods, the empirical results, the
+    running times and the statements without precise content are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-haiku-5-5"]
+      framework: "Claude Code 2.1.353 (VS Code extension)"
+      tool_setup: >-
+        The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper): a main
+        session that wrote the inventory, the statements, the Challenge, some proofs and the
+        documents, and coordinated sub-agents of the same model: provers of the shared lemmas and
+        of parts of the library working in parallel, and independent reviewers of the statements,
+        of the proofs against the paper, and of the report and its account of the literature.
+      cost:
+        wall_time: "see docs/Peixoto2014Hierarchical/CREDITS.md"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper
+        skill, first in a repository shared with other papers on the stochastic block model and
+        then in a repository of its own, and decided how the false claims and the approximations
+        are formalized.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper and its repository; Claude Code with Claude Opus 5.5 wrote the
+    formalization and the documents, with independent agent reviews of the statements, the proofs
+    and the report. No person has reviewed the proofs. See docs/Peixoto2014Hierarchical/CREDITS.md
+    in the repository at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Corrections: the change of the nested description length when two
+    small blocks merge is the difference of Eq. (5), mergeDelta, not the printed expression, which
+    lacks -ln C(2n_c, n_c) and always exceeds it; Eq. (11) is replaced by the exact expansion of the
+    model description length of the regular hierarchy, whose model terms Eq. (11) as printed
+    exceeds by sigma B ln B + o(B ln B) for blocks of fixed size, and Eq. (12) is proved both for Eq. (11) as printed and for the exact
+    description length; the second term of Eq. (A8) is -((B+1)/2) sum ln n_r in the dense regime,
+    and the penalties of dense BMS and MDL are compared from the exact entropy. Misprints: the
+    brackets of Eq. (6), n_r n_s in (A1), C(n_r^2/2,
+    e_rr/2) and the bracket in (A7). Readings: networks are multiplicity matrices on Fin n whose
+    diagonal counts self-loops twice, partitions are labellings into Fin B with empty blocks
+    allowed, a hierarchy is a chain of labellings with B_L = 1 and B_l <= B_{l-1}; S_t and S_m are
+    the logarithms of the numbers of graphs; the Bayesian conclusion of Appendix A is stated as P(G,
+    b | B) = exp(-Sigma_{L=1}), which includes P > 0; each approximation is an explicit bound or a limit in
+    the regime the paper names; the flat Dirichlet law is (K-1)! times Lebesgue measure on all
+    coordinates but one. Every proof follows the paper's argument where the paper gives one; where
+    it gives none, the proof uses the standard argument named in its docstring.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 sub-agent: statements against the TeX source, and the errors E1 and E2 recomputed"
+    - "Claude Opus 5.5 sub-agent: proofs against the paper's arguments, satisfiability of the Challenge's hypotheses"
+    - "Claude Opus 5.5 sub-agent: the report's findings and its account of the literature"
+  notes: >-
+    Independent agents checked every statement against the TeX source before the proofs, compared
+    the proofs with the paper's arguments after them, and checked the report's findings and its
+    literature. No person has reviewed the work.
+
+alignment:
+  namespace: "Peixoto2014HierarchicalChallenge"
+  statements:
+    - source: "Eq. (3)"
+      lean: "Peixoto2014HierarchicalChallenge.card_multigraphs"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "Omega_m counts the multigraphs with given block counts"
+    - source: "Section II.A, the count Omega_t behind Eq. (1)"
+      lean: "Peixoto2014HierarchicalChallenge.card_simpleGraphs"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "Omega_t counts the simple graphs with given block counts"
+    - source: "Eq. (10)"
+      lean: "Peixoto2014HierarchicalChallenge.descriptionLength_flat"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "the hierarchy {B, 1} gives the flat description length"
+    - source: "Section II.B, min Sigma <= min Sigma_{L=1}"
+      lean: "Peixoto2014HierarchicalChallenge.iInf_descriptionLength_le_iInf_flat"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "over complete hierarchies with B_l <= B_{l-1} and flat models with 1 <= B <= N"
+    - source: "Appendix A, ln P(G, b | B) = -Sigma_{L=1}"
+      lean: "Peixoto2014HierarchicalChallenge.integratedLikelihood_eq_exp"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "P(G, b | B) = exp(-Sigma_{L=1}): BMS with flat Dirichlet priors equals MDL for the flat model"
+    - source: "Section II.B.1, the merge of two small blocks"
+      lean: "Peixoto2014HierarchicalChallenge.descriptionLength_merge"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved, corrected"
+      note: "the exact change of the description length, which does not involve the remaining edges"
+    - source: "Section II.B.1, the printed merge expression"
+      lean: "Peixoto2014HierarchicalChallenge.mergeDelta_lt_printed"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "the printed expression always exceeds the exact change"
+    - source: "Eq. (12), for Eq. (11) as printed"
+      lean: "Peixoto2014HierarchicalChallenge.printedDL_minimizer_tendsto"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "B* ln N / N tends to (k/2 - 1)(sigma - 1)/sigma^2"
+    - source: "Eq. (11), the regular hierarchy"
+      lean: "Peixoto2014HierarchicalChallenge.modelDL_regularHierarchy"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "regularModelDL is the model description length of the regular hierarchy"
+    - source: "Eq. (11), the regular hierarchy"
+      lean: "Peixoto2014HierarchicalChallenge.regularHierarchy_complete"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "the regular hierarchy ends in a single block"
+    - source: "Eq. (11), corrected"
+      lean: "Peixoto2014HierarchicalChallenge.regularModelDL_expansion"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved, corrected"
+      note: "the exact expansion of the model description length of the regular hierarchy"
+    - source: "Eq. (11) as printed"
+      lean: "Peixoto2014HierarchicalChallenge.printedDL_sub_regularModelDL_tendsto"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "the model terms of Eq. (11) exceed the exact ones by sigma B ln B + o(B ln B), as B grows with fixed block sizes"
+    - source: "Eq. (12), for the exact description length"
+      lean: "Peixoto2014HierarchicalChallenge.regular_minimizer_theta"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "the minimizing number of blocks is between two multiples of N / ln N, for N = n0 sigma^J nodes and average degree 2 e0 / n0 > 2"
+    - source: "Section III, the moves construct any hierarchy"
+      lean: "Peixoto2014HierarchicalChallenge.Move.reachable_nonincreasing"
+      module: "Peixoto2014Hierarchical.Challenge"
+      status: "proved"
+      note: "resize, insert and delete connect any two complete hierarchies with B_l <= B_{l-1}"
+
+acknowledgements: >-
+  Mathlib (the Beta and Gamma functions, Stirling's formula, the binary entropy, product measures).
+  NetworkScience (the counts of graphs with given block counts, the Dirichlet integral and the
+  network core), and the formalization of Peixoto 2012 (the closed forms of the logarithms of
+  those counts).

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Peixoto2014Hierarchical.Challenge",
+  "solution_module": "Peixoto2014Hierarchical.Solution",
+  "theorem_names": [
+    "Peixoto2014HierarchicalChallenge.card_multigraphs",
+    "Peixoto2014HierarchicalChallenge.card_simpleGraphs",
+    "Peixoto2014HierarchicalChallenge.descriptionLength_flat",
+    "Peixoto2014HierarchicalChallenge.iInf_descriptionLength_le_iInf_flat",
+    "Peixoto2014HierarchicalChallenge.integratedLikelihood_eq_exp",
+    "Peixoto2014HierarchicalChallenge.descriptionLength_merge",
+    "Peixoto2014HierarchicalChallenge.mergeDelta_lt_printed",
+    "Peixoto2014HierarchicalChallenge.printedDL_minimizer_tendsto",
+    "Peixoto2014HierarchicalChallenge.modelDL_regularHierarchy",
+    "Peixoto2014HierarchicalChallenge.regularHierarchy_complete",
+    "Peixoto2014HierarchicalChallenge.regularModelDL_expansion",
+    "Peixoto2014HierarchicalChallenge.printedDL_sub_regularModelDL_tendsto",
+    "Peixoto2014HierarchicalChallenge.regular_minimizer_theta",
+    "Peixoto2014HierarchicalChallenge.Move.reachable_nonincreasing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

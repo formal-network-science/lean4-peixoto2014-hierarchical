@@ -1,0 +1,93 @@
+# label	environment	proved	cited statements (written by hand: the paper has no theorem environments)
+# The paper states its results as numbered equations and as claims in running text. Each row is
+# one of them, with the label of its equation in the TeX source, or, for a claim with no
+# equation, a label of the form peixoto2014-hierarchical:c:<name> named in the Lean docstring. Every label carries the
+# prefix peixoto2014-hierarchical: (the TeX labels eq:st, eq:sc and eq:sm are also those of Peixoto 2012 and 2013).
+# Results of Peixoto 2012 that the paper cites (proved = 0, the sibling's labels):
+peixoto2012:eq:omega_multi	equation	0	
+peixoto2012:eq:omega_prod	equation	0	
+peixoto2012:eq:ss	equation	0	
+peixoto2012:eq:sss	equation	0	
+peixoto2012:eq:dss	equation	0	
+peixoto2012:eq:omega_multi_dir	equation	0	
+# Definitions the paper states as equations (no route to compare):
+peixoto2014-hierarchical:eq:sn	definition	0	
+peixoto2014-hierarchical:eq:dl	definition	0	
+peixoto2014-hierarchical:eq	definition	0	
+peixoto2014-hierarchical:eq:l_c	definition	0	
+peixoto2014-hierarchical:eq:l	definition	0	
+peixoto2014-hierarchical:eq:bprob	definition	0	
+peixoto2014-hierarchical:eq:l_sparse	definition	0	
+peixoto2014-hierarchical:eq:vi	definition	0	
+peixoto2014-hierarchical:eq:l_c_d	definition	0	
+# Section II.A: the entropies (cited) and the nested model
+peixoto2014-hierarchical:eq:sm	equation	0	peixoto2012:eq:omega_multi
+peixoto2014-hierarchical:c:omega-t	claim	0	peixoto2012:eq:omega_prod
+peixoto2014-hierarchical:eq:st	equation	0	peixoto2012:eq:ss
+peixoto2014-hierarchical:c:consistency	claim	1	
+peixoto2014-hierarchical:c:trivial-min	claim	1	
+# Section II.B: model selection
+peixoto2014-hierarchical:c:sizes-count	claim	1	
+peixoto2014-hierarchical:c:partition-count	claim	1	
+peixoto2014-hierarchical:eq:dli	equation	1	peixoto2014-hierarchical:c:partition-count,peixoto2014-hierarchical:c:sizes-count
+peixoto2014-hierarchical:c:uniform-code	claim	1	
+peixoto2014-hierarchical:eq:dli-approx	equation	1	peixoto2014-hierarchical:eq:dli
+peixoto2014-hierarchical:c:uniform-recover	claim	1	peixoto2014-hierarchical:eq:dli-approx
+peixoto2014-hierarchical:c:much-smaller	claim	1	peixoto2014-hierarchical:eq:dli-approx
+peixoto2014-hierarchical:c:poisson	claim	1	
+peixoto2014-hierarchical:c:poisson-equal	claim	1	peixoto2014-hierarchical:c:poisson
+# The paper asserts c:dc-shorter after the Poisson case without an argument.
+peixoto2014-hierarchical:c:dc-shorter	claim	1	
+peixoto2014-hierarchical:c:lt-lt-lc	claim	1	
+peixoto2014-hierarchical:c:upper-bound-2013	claim	1	
+peixoto2014-hierarchical:c:sc-constant	claim	1	
+peixoto2014-hierarchical:eq:dl_flat	equation	1	peixoto2014-hierarchical:eq:dli,peixoto2014-hierarchical:eq:sm
+peixoto2014-hierarchical:c:only-difference	claim	1	peixoto2014-hierarchical:eq:dl_flat
+peixoto2014-hierarchical:c:min-nested-le-flat	claim	1	peixoto2014-hierarchical:eq:dl_flat
+# Section II.B.1: the resolution limit
+peixoto2014-hierarchical:c:pp-total	claim	1	
+peixoto2014-hierarchical:c:pp-c1	claim	1	
+peixoto2014-hierarchical:c:pp-entropy	claim	1	peixoto2014-hierarchical:eq:st_s_a
+peixoto2014-hierarchical:c:strong-threshold	claim	1	
+peixoto2014-hierarchical:c:merge	claim	1	peixoto2014-hierarchical:eq:dli,peixoto2014-hierarchical:eq:sm
+peixoto2014-hierarchical:c:merge-E	claim	1	peixoto2014-hierarchical:c:merge
+# The printed merge expression is not the difference of Eq. (5) (finding E1); this row is the
+# formal comparison of the two.
+peixoto2014-hierarchical:c:merge-printed	claim	1	peixoto2014-hierarchical:c:merge
+peixoto2014-hierarchical:c:merge-approx	claim	1	peixoto2014-hierarchical:c:merge
+peixoto2014-hierarchical:c:merge-threshold	claim	1	peixoto2014-hierarchical:c:merge-approx
+peixoto2014-hierarchical:c:dS-merge	claim	1	
+peixoto2014-hierarchical:c:merge-flat	claim	1	peixoto2014-hierarchical:eq:dl_flat
+peixoto2014-hierarchical:c:merge-flat-dense	claim	1	peixoto2014-hierarchical:c:merge-flat
+# Eq. (11) as printed is a definition here (printedDL); its claim that it approximates Eq. (5)
+# is false at the order B ln N (finding E2). The corrected expansion is c:dl-opt-exact, and
+# c:dl-opt-printed measures the difference.
+peixoto2014-hierarchical:eq:dl_opt	definition	0	
+peixoto2014-hierarchical:c:dl-opt-exact	claim	1	peixoto2014-hierarchical:eq:dli,peixoto2014-hierarchical:eq:sm
+peixoto2014-hierarchical:c:dl-opt-printed	claim	1	peixoto2014-hierarchical:c:dl-opt-exact
+peixoto2014-hierarchical:eq:bstar	equation	1	
+peixoto2014-hierarchical:c:bstar-exact	claim	1	peixoto2014-hierarchical:c:dl-opt-exact
+# Section III: the algorithm
+peixoto2014-hierarchical:c:moves-construct	claim	1	
+peixoto2014-hierarchical:c:resize-local	claim	1	
+# Section IV: synthetic benchmarks
+peixoto2014-hierarchical:c:same-networks	claim	1	
+# Appendix A: Bayesian model selection
+peixoto2014-hierarchical:c:bern-max	claim	1	peixoto2014-hierarchical:eq:st
+peixoto2014-hierarchical:c:refine-likelihood	claim	1	peixoto2014-hierarchical:c:bern-max
+peixoto2014-hierarchical:eq:il_summary	equation	1	
+peixoto2014-hierarchical:eq:A6	equation	1	peixoto2014-hierarchical:eq:dli
+peixoto2014-hierarchical:eq:A7	equation	0	
+peixoto2014-hierarchical:eq:bms_dense	equation	1	peixoto2014-hierarchical:eq:A7,peixoto2014-hierarchical:eq:st
+peixoto2014-hierarchical:c:dense-degree	claim	1	
+peixoto2014-hierarchical:c:sparse-max	claim	1	
+peixoto2014-hierarchical:eq:bms_sparse	equation	1	
+peixoto2014-hierarchical:c:bms-equals-mdl	claim	1	peixoto2014-hierarchical:eq:A6,peixoto2014-hierarchical:eq:bms_sparse,peixoto2014-hierarchical:eq:dl_flat,peixoto2014-hierarchical:eq:il_summary
+peixoto2014-hierarchical:c:dense-penalties	claim	1	peixoto2014-hierarchical:eq:A7,peixoto2014-hierarchical:eq:dl_flat
+# Appendix B
+peixoto2014-hierarchical:c:vi-zero	claim	1	
+# Appendix C: the entropies of the directed case (cited)
+peixoto2014-hierarchical:eq:st_s_a	equation	0	peixoto2012:eq:sss
+peixoto2014-hierarchical:eq:std_a	equation	0	peixoto2012:eq:dss
+peixoto2014-hierarchical:eq:std_s_a	equation	0	peixoto2012:claim:dir_variants
+peixoto2014-hierarchical:eq:smd_a	equation	0	peixoto2012:eq:omega_multi_dir
