@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 
@@ -15,8 +14,7 @@ For counts `k_i` with total `M = ∑ k_i` over a finite set `s`, the multinomial
 (Csiszár and Körner; Cover and Thomas, *Elements of Information Theory*, Theorem 11.1.3, with the
 number of types `((#s, M))` in place of its bound `(M + 1)^{#s}`). The upper bound is the
 multinomial theorem; the lower bound holds because the type of `k` is the most likely type under
-`p`, and the `((#s, M))` types share probability one. For two parts this is
-`ln C(M, m) ≤ M H_b(m / M) ≤ ln C(M, m) + ln(M + 1)`. -/
+`p`, and the `((#s, M))` types share probability one. -/
 
 @[expose] public section
 
@@ -48,11 +46,6 @@ end Nat
 namespace Finset
 
 variable {ι : Type*} [DecidableEq ι]
-
-/-- The functions `ι → ℕ` supported in `s` with sum `n` number `((#s, n))`. -/
-theorem card_piAntidiag_nat_eq_multichoose (s : Finset ι) (n : ℕ) :
-    #(s.piAntidiag n) = (#s).multichoose n := by
-  rw [← card_finsuppAntidiag_nat_eq_multichoose, finsuppAntidiag, card_map, card_attach]
 
 omit [DecidableEq ι] in
 /-- For `∑_{i ∈ s} m_i = M ≠ 0`:
@@ -171,7 +164,9 @@ theorem mul_entropy_le_log_multinomial_add (s : Finset ι) (k : ι → ℕ) :
           ((Nat.multinomial s k : ℝ) * ∏ i ∈ s, ((k i : ℝ) / (∑ j ∈ s, k j : ℕ)) ^ k i) :=
           sum_le_card_nsmul _ _ _ fun m hm =>
             multinomial_mul_prod_pow_le s k m (mem_piAntidiag.mp hm).1
-      _ = _ := by rw [card_piAntidiag_nat_eq_multichoose, nsmul_eq_mul]
+      _ = _ := by
+          rw [← card_finsuppAntidiag_nat_eq_multichoose, finsuppAntidiag, card_map, card_attach,
+            nsmul_eq_mul]
   have hC : (0 : ℝ) < ((#s).multichoose (∑ i ∈ s, k i) : ℕ) := by
     refine lt_of_le_of_ne (Nat.cast_nonneg _) fun h => ?_
     rw [← h, zero_mul] at hge
@@ -182,34 +177,5 @@ theorem mul_entropy_le_log_multinomial_add (s : Finset ι) (k : ι → ℕ) :
   linarith
 
 end Finset
-
-namespace Nat
-
-/-- The binomial coefficient and the binary entropy:
-`ln C(M, m) ≤ M H_b(m / M) ≤ ln C(M, m) + ln(M + 1)` for `m ≤ M`. -/
-theorem log_choose_le_mul_binEntropy {M m : ℕ} (h : m ≤ M) :
-    Real.log (M.choose m) ≤ M * binEntropy (m / M) ∧
-      (M : ℝ) * binEntropy (m / M) ≤ Real.log (M.choose m) + Real.log (M + 1) := by
-  have hsum : ∑ i : Fin 2, ![m, M - m] i = M := by simp [Fin.sum_univ_two]; omega
-  have hmult : Nat.multinomial Finset.univ ![m, M - m] = M.choose m := by
-    rw [Nat.multinomial_univ_two, Nat.add_sub_cancel' h, Nat.choose_eq_factorial_div_factorial h]
-  have hent : (∑ i : Fin 2, negMulLog ((![m, M - m] i : ℝ) / (∑ j : Fin 2, ![m, M - m] j : ℕ))) =
-      binEntropy (m / M) := by
-    rw [hsum, Fin.sum_univ_two, binEntropy_eq_negMulLog_add_negMulLog_one_sub]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    rcases eq_or_ne M 0 with h0 | h0
-    · obtain rfl : m = 0 := by omega
-      subst h0
-      simp
-    · have : (M : ℝ) ≠ 0 := by exact_mod_cast h0
-      rw [Nat.cast_sub h, sub_div, div_self this]
-  have h1 := Finset.log_multinomial_le_mul_entropy (Finset.univ : Finset (Fin 2)) ![m, M - m]
-  have h2 := Finset.mul_entropy_le_log_multinomial_add (Finset.univ : Finset (Fin 2)) ![m, M - m]
-  rw [hent, hsum, hmult] at h1 h2
-  rw [Finset.card_univ, Fintype.card_fin, Nat.multichoose_two] at h2
-  push_cast at h2
-  exact ⟨h1, h2⟩
-
-end Nat
 
 end

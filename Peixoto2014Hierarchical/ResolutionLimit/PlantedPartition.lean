@@ -1,6 +1,6 @@
 module
 
-public import Peixoto2014Hierarchical.ModelSelection
+public import Peixoto2014Hierarchical.ResolutionLimit.Scaling
 
 /-! # Section II.B.1: the planted partition model
 
@@ -80,33 +80,6 @@ the `B s` parts share `2E / (B s^2)` edge ends when they come from the same bloc
 noncomputable def ppSubdivided (B s : ℕ) (E : ℝ) : Matrix (Fin (B * s)) (Fin (B * s)) ℝ :=
   fun i j => if i.val / s = j.val / s then 2 * E / (B * s ^ 2) else 0
 
-/-- In the even subdivision, a part shares its block with `s` parts, itself included: the parts
-`j` with `j / s = i / s` are those in `[k s, k s + s)`, `k = i / s < B`. -/
-private theorem card_filter_div_eq {B s : ℕ} (hs : 0 < s) (i : Fin (B * s)) :
-    #(univ.filter fun j : Fin (B * s) => i.val / s = j.val / s) = s := by
-  have hk : i.val / s < B := Nat.div_lt_of_lt_mul (lt_of_lt_of_eq i.isLt (mul_comm _ _))
-  have hm : (univ.filter fun j : Fin (B * s) => i.val / s = j.val / s).map Fin.valEmbedding =
-      (Iio (B * s)).filter (fun j => i.val / s = j / s) := by
-    rw [← Fin.map_valEmbedding_univ, filter_map]; rfl
-  have hI : (Iio (B * s)).filter (fun j => i.val / s = j / s) =
-      Ico (i.val / s * s) (i.val / s * s + s) := by
-    ext j
-    simp only [mem_filter, mem_Iio, mem_Ico]
-    constructor
-    · rintro ⟨-, h⟩
-      have h1 := Nat.div_add_mod j s
-      have h2 := Nat.mod_lt j hs
-      rw [h]
-      constructor
-      · exact Nat.div_mul_le_self j s
-      · linarith
-    · rintro ⟨h1, h2⟩
-      have h3 : i.val / s * s + s ≤ B * s := by
-        rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right s hk
-      exact ⟨by omega, (Nat.div_eq_of_lt_le h1 (by rw [Nat.succ_mul]; exact h2)).symm⟩
-  rw [← card_map Fin.valEmbedding, hm, hI, Nat.card_Ico]
-  omega
-
 /-- **Section II.B.1** (`peixoto2014-hierarchical:c:pp-entropy`): "If a value of `B > B_true` is
 used, we assume that the inferred partition corresponds to regular subdivisions of the planted
 one, such that the entropy remains approximately unchanged `S_t ≃ -E ln B_true`": with the edges
@@ -127,11 +100,14 @@ theorem sparseEntropyT_pp_subdivided (B s : ℕ) (hB : 0 < B) (hs : 0 < s) (N E 
     split_ifs
     · congr 2; field_simp
     · simp
-  -- each row has `s` nonzero terms
+  -- each row has `s` nonzero terms: a part shares its block with `s` parts, itself included
   have hrow : ∀ (i : Fin (B * s)) (a : ℝ),
       ∑ j : Fin (B * s), (if i.val / s = j.val / s then a else 0) = s * a := by
     intro i a
-    rw [← sum_filter, sum_const, card_filter_div_eq hs i, nsmul_eq_mul]
+    have hcard : #(univ.filter fun j : Fin (B * s) => i.val / s = j.val / s) = s :=
+      (congrArg card <| filter_congr fun j _ => by rw [eq_comm, Fin.ext_iff]; rfl).trans
+        (scaling_blockSizes_div Fin.divNat (fun _ => rfl) i.divNat)
+    rw [← sum_filter, sum_const, hcard, nsmul_eq_mul]
   simp only [sparseEntropyT]
   simp_rw [hterm]
   simp only [ppSubdivided]

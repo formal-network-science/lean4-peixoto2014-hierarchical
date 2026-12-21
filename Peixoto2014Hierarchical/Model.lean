@@ -2,6 +2,7 @@ module
 
 public import Peixoto2014Hierarchical.Defs
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 
 /-! # Section II.A: the nested model and its entropy
 
@@ -63,16 +64,10 @@ theorem sum_blockMatrix (A : Matrix (Fin n) (Fin n) ℕ) (b : Fin n → Fin B) :
   simp_rw [h]
   exact sum_fiberwise univ b (fun i => ∑ j, A i j)
 
-/-- The row sums of the adjacency matrix are the degrees. -/
-theorem sum_adjMatrix_row {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i : Fin N) :
-    ∑ j, G.adjMatrix ℕ i j = G.degree i := by
-  have := G.adjMatrix_mulVec_const_apply (α := ℕ) (a := 1) (v := i)
-  simpa [Matrix.mulVec, dotProduct] using this
-
 /-- The entries of the adjacency matrix sum to twice the number of edges. -/
 theorem sum_adjMatrix {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
     ∑ i, ∑ j, G.adjMatrix ℕ i j = 2 * #G.edgeFinset := by
-  simp_rw [sum_adjMatrix_row]
+  simp_rw [SimpleGraph.adjMatrix_apply, ← SimpleGraph.degree_eq_sum_if_adj, Nat.cast_id]
   exact G.sum_degrees_eq_twice_card_edges
 
 /-- A property of the block matrix of every level of a hierarchy, given the multiplicity matrix

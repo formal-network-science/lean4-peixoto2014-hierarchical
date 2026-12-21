@@ -75,7 +75,6 @@ import all Peixoto2014Hierarchical.AppendixA
 import all Peixoto2014Hierarchical.AppendixB
 import all Peixoto2014Hierarchical.AppendixC
 import all Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
-import all Peixoto2014Hierarchical.Basic.Combinatorics.Enumerative.Labellings
 import all Peixoto2014Hierarchical.Basic.InformationTheory.MethodOfTypes
 import all Peixoto2014Hierarchical.Basic.Probability.Distributions.PoissonEntropy
 import all Peixoto2014Hierarchical.Benchmarks
@@ -174,10 +173,12 @@ meta def paperResults : List (String × Name) :=
    ("peixoto2014-hierarchical:c:merge-threshold", ``Peixoto2014Hierarchical.mergeDelta_neg_of),
    ("peixoto2014-hierarchical:c:merge-threshold", ``Peixoto2014Hierarchical.mergeDelta_pos_of),
    ("peixoto2014-hierarchical:c:dS-merge", ``Peixoto2014Hierarchical.mergeEntropy_tendsto),
+   ("peixoto2014-hierarchical:c:dS-merge", ``Peixoto2014Hierarchical.log_two_mul_le_mergeEntropyLimit),
    ("peixoto2014-hierarchical:c:merge-flat", ``Peixoto2014Hierarchical.flatModelDL_merge),
    ("peixoto2014-hierarchical:c:merge-flat-dense", ``Peixoto2014Hierarchical.flatMergeDelta_strictAnti_edges),
    ("peixoto2014-hierarchical:c:merge-flat-dense", ``Peixoto2014Hierarchical.flatMergeDelta_strictAnti_nodes),
    ("peixoto2014-hierarchical:eq:bstar", ``Peixoto2014Hierarchical.printedDL_minimizer_tendsto),
+   ("peixoto2014-hierarchical:eq:bstar", ``Peixoto2014Hierarchical.printedDL_exists_isMinOn),
    ("peixoto2014-hierarchical:c:dl-opt-exact", ``Peixoto2014Hierarchical.regularModelDL_expansion),
    ("peixoto2014-hierarchical:c:dl-opt-printed", ``Peixoto2014Hierarchical.printedDL_sub_regularModelDL_tendsto),
    ("peixoto2014-hierarchical:c:bstar-exact", ``Peixoto2014Hierarchical.regular_minimizer_theta),

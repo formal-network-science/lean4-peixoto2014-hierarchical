@@ -48,20 +48,20 @@ The equation numbers of Peixoto 2012 are those of its published version (Phys. R
 | --- | --- | --- | --- | --- |
 | The number of simple graphs with given block counts, `∏_{r>s} C(n_r n_s, e_rs) ∏_r C(C(n_r,2), e_rr/2)` | the entropy `S_t = ln Ω` of the lowest level | Peixoto 2012, Eqs. (1)–(2) | [`card_simpleGraphs`](../../Peixoto2014Hierarchical/Counts.lean#L58) | [`NetworkScience.Multigraph.card_simpleGraph_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/SimpleGraphs.lean#L94) |
 | The number of multigraphs with given block counts, Eq. (3) | the entropy `S_m` of every upper level | Peixoto 2012, Eqs. (22)–(23) | [`card_multigraphs`](../../Peixoto2014Hierarchical/Counts.lean#L32) | [`NetworkScience.Multigraph.card_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Multigraphs.lean#L61) |
-| The number of directed graphs with given block counts, `∏_rs C(n_r n_s, e_rs)` | Appendix C, behind (C2) | Peixoto 2012, Eq. (8) | [`card_directedGraphs`](../../Peixoto2014Hierarchical/AppendixC.lean#L48) | [`NetworkScience.Multigraph.Directed.card_digraph_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Directed.lean#L126) |
-| The number of directed multigraphs, Eq. (C9) | Appendix C | Peixoto 2012, Eq. (27) | [`card_directedMultigraphs`](../../Peixoto2014Hierarchical/AppendixC.lean#L69) | [`NetworkScience.Multigraph.Directed.card_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Directed.lean#L73) |
-| `S_t ≃ (1/2) ∑ n_r n_s H_b(e_rs/(n_r n_s))`, Eqs. (1), (C1) | Eq. (5), Appendix A | Peixoto 2012, Eq. (5) | [`denseEntropyT_sub_entropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L346) | Peixoto 2012's argument for its Eq. (5), the entropy bounds of each binomial coefficient ([`Nat.log_choose_le_mul_binEntropy`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean#L190)), with the `C(n_r, 2)` pairs of each block compared with `n_r²/2` directly; its error term differs from that of [`Peixoto2012.equation5`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L377): smaller for sparse diagonal blocks, larger for nearly complete ones |
-| The sparse form (C3) | Section II.B.1, Appendix C | Peixoto 2012, Eq. (7) | [`sparseEntropyT_sub_denseEntropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L427) | [`Peixoto2012.equation7`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L483) |
-| The directed form (C2) | Appendix C | Peixoto 2012, Eqs. (8)–(9) | [`directedDenseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L91) | [`Peixoto2012.equation9`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L605) and [`Peixoto2012.equation8`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Count.lean#L339), for the block sizes of a labelling |
-| The directed sparse form (C4) | Appendix C | Peixoto 2012, the text after its Eq. (9) | [`directedSparseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L122) | [`Peixoto2012.equation7_directed`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L590) |
-| The integrals of Eq. (A7) | Appendix A | Guimerà, Sales-Pardo 2009; Côme, Latouche 2015 | [`log_denseIntegratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L977) | Beta integrals ([`MeasureTheory.integral_Ioo_rpow_mul_rpow_sub`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L57)) |
+| The number of directed graphs with given block counts, `∏_rs C(n_r n_s, e_rs)` | Appendix C, behind (C2) | Peixoto 2012, Eq. (8) | [`card_directedGraphs`](../../Peixoto2014Hierarchical/AppendixC.lean#L47) | [`NetworkScience.Multigraph.Directed.card_digraph_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Directed.lean#L126) |
+| The number of directed multigraphs, Eq. (C9) | Appendix C | Peixoto 2012, Eq. (27) | [`card_directedMultigraphs`](../../Peixoto2014Hierarchical/AppendixC.lean#L68) | [`NetworkScience.Multigraph.Directed.card_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Directed.lean#L73) |
+| `S_t ≃ (1/2) ∑ n_r n_s H_b(e_rs/(n_r n_s))`, Eqs. (1), (C1) | Eq. (5), Appendix A | Peixoto 2012, Eq. (5) | [`denseEntropyT_sub_entropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L178) | Peixoto 2012's argument for its Eq. (5), the entropy bounds of each binomial coefficient ([`Real.log_choose_le_mul_binEntropy`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/Basic/Analysis/SpecialFunctions/BinaryEntropy.lean#L285) and [`Real.mul_binEntropy_sub_log_le_log_choose`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/Basic/Analysis/SpecialFunctions/BinaryEntropy.lean#L311) of its formalization), with the `C(n_r, 2)` pairs of each block compared with `n_r²/2` directly; its error term differs from that of [`Peixoto2012.equation5`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L377): smaller for sparse diagonal blocks, larger for nearly complete ones |
+| The sparse form (C3) | Section II.B.1, Appendix C | Peixoto 2012, Eq. (7) | [`sparseEntropyT_sub_denseEntropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L261) | [`Peixoto2012.equation7`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L483) |
+| The directed form (C2) | Appendix C | Peixoto 2012, Eqs. (8)–(9) | [`directedDenseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L90) | [`Peixoto2012.equation9`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L605) and [`Peixoto2012.equation8`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Count.lean#L339), for the block sizes of a labelling |
+| The directed sparse form (C4) | Appendix C | Peixoto 2012, the text after its Eq. (9) | [`directedSparseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L123) | [`Peixoto2012.equation7_directed`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L590) |
+| The integrals of Eq. (A7) | Appendix A | Guimerà, Sales-Pardo 2009; Côme, Latouche 2015 | [`log_denseIntegratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L925) | Beta integrals ([`MeasureTheory.integral_Ioo_rpow_mul_rpow_sub`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L57)) |
 
 ### Standard facts used without citation
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| The labellings with given block sizes number `M!/∏ n_r!`; the vectors of sizes, `((B, M))` | Eq. (7) | [`Fintype.card_labellings_fibres_mul_prod_factorial`](../../Peixoto2014Hierarchical/Basic/Combinatorics/Enumerative/Labellings.lean#L57), [`Fintype.card_vectors_sum_eq`](../../Peixoto2014Hierarchical/Basic/Combinatorics/Enumerative/Labellings.lean#L92) ([`Labellings.lean`](../../Peixoto2014Hierarchical/Basic/Combinatorics/Enumerative/Labellings.lean)) |
-| The method of types, `M H - ln ((B, M)) ≤ ln(M!/∏ n_r!) ≤ M H` | Eq. (8), Appendix A | [`Finset.log_multinomial_le_mul_entropy`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean#L134), [`Finset.mul_entropy_le_log_multinomial_add`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean#L159) ([`MethodOfTypes.lean`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean)) |
+| The labellings with given block sizes number `M!/∏ n_r!`; the vectors of sizes, `((B, M))` | Eq. (7) | [`card_labellings_of_sizes`](../../Peixoto2014Hierarchical/ModelSelection.lean#L42), from [`ProbabilityTheory.card_countVec_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/Probability/PoissonSplitting.lean#L38) of NetworkScience; [`card_sizeVectors`](../../Peixoto2014Hierarchical/ModelSelection.lean#L35), from Mathlib's `Sym.natCard_sym_eq_multichoose` |
+| The method of types, `M H - ln ((B, M)) ≤ ln(M!/∏ n_r!) ≤ M H` | Eq. (8), Appendix A | [`Finset.log_multinomial_le_mul_entropy`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean#L127), [`Finset.mul_entropy_le_log_multinomial_add`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean#L152) ([`MethodOfTypes.lean`](../../Peixoto2014Hierarchical/Basic/InformationTheory/MethodOfTypes.lean)) |
 | Stirling's bounds | Eqs. (8), (11), (12), Appendix A | [`Real.log_factorial_bounds`](../../Peixoto2014Hierarchical/Basic/Analysis/SpecialFunctions/LogFactorial.lean#L44) ([`LogFactorial.lean`](../../Peixoto2014Hierarchical/Basic/Analysis/SpecialFunctions/LogFactorial.lean)), from Mathlib's Stirling sequence |
 | The entropy of the Poisson law | after Eq. (9) | [`Real.hasSum_negMulLog_poisson`](../../Peixoto2014Hierarchical/Basic/Probability/Distributions/PoissonEntropy.lean#L60) ([`PoissonEntropy.lean`](../../Peixoto2014Hierarchical/Basic/Probability/Distributions/PoissonEntropy.lean)) |
 | The Dirichlet integral over the simplex | Eqs. (A6), (A10)–(A11) | [`MeasureTheory.integral_lowerSimplex_rpow_of_ne`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L278) ([`NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean)) |
@@ -120,9 +120,9 @@ when it is below `-2 ln 2`. With `ΔS_t ≈ e_c ln 2` the threshold is
 when their average internal degree `e_c/n_c` is above 2. For example, with `B = 4`, `B_1 = 2`,
 `n_c = 1000` and `N = 10^6`, `e_c = 2000` gives `ΔΣ = -18.1` and `e_c = 2500` gives `+329.0`.
 
-In Lean: [`descriptionLength_merge`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L532) (the exact change, [`mergeDelta`](../../palomar/Peixoto2014Hierarchical/Challenge.lean#L242)), [`descriptionLength_merge_eq`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L561)
-(no dependence on the edges), [`mergeDelta_lt_printed`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L590), [`mergeDelta_approx`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L639), [`mergeDelta_neg_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L676),
-[`mergeDelta_pos_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L685).
+In Lean: [`descriptionLength_merge`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L492) (the exact change, [`mergeDelta`](../../palomar/Peixoto2014Hierarchical/Challenge.lean#L242)), [`descriptionLength_merge_eq`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L521)
+(no dependence on the edges), [`mergeDelta_lt_printed`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L550), [`mergeDelta_approx`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L599), [`mergeDelta_neg_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L636),
+[`mergeDelta_pos_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L645).
 
 ### E2. Eq. (11) and the number of detectable blocks (Section II.B.1)
 
@@ -152,9 +152,10 @@ the continuous analysis of its leading terms gives the constant `(<k>/2 - 1)(σ 
 2017's Eq. (73) prints a third constant, `B_max = (σ - 1)(<k> - 2)/(σ(σ + 1)) × N/ln N`, from the
 same `K ln m` approximation.
 
-In Lean: [`printedDL_minimizer_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L274) (Eq. (12) for Eq. (11)), [`regularModelDL_expansion`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L800) (the
-exact expansion), [`printedDL_sub_regularModelDL_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L879) (the difference `σ B ln B`),
-[`regular_minimizer_theta`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L1265) (Eq. (12) for the exact description length).
+In Lean: [`printedDL_minimizer_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L274) (Eq. (12) for Eq. (11), whose
+minimizer exists: [`printedDL_exists_isMinOn`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L81)), [`regularModelDL_expansion`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L722) (the
+exact expansion), [`printedDL_sub_regularModelDL_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L801) (the difference `σ B ln B`),
+[`regular_minimizer_theta`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L1187) (Eq. (12) for the exact description length).
 
 ### E3. The second term of Eq. (A8)
 
@@ -177,8 +178,8 @@ penalty is `B(B + 1)/2`, half of MDL's. The claim holds when the penalty is meas
 entropy `∑_{r ≥ s} ln C(M_rs, m_rs)`, from which Eq. (A7) puts the dense BMS penalty at
 `∑_{r ≥ s} ln(M_rs + 1)` exactly; the formalization measures it so (Section 6).
 
-In Lean: [`denseIntegratedLikelihood_dense_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1170) (the limit `-B(B + 1)/2` per `ln m` for blocks
-of `m` nodes), [`denseIntegratedLikelihood_bounds`](../../Peixoto2014Hierarchical/AppendixA.lean#L1022) (the two-sided bound), [`sum_log_pairCounts`](../../Peixoto2014Hierarchical/AppendixA.lean#L1043).
+In Lean: [`denseIntegratedLikelihood_dense_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1118) (the limit `-B(B + 1)/2` per `ln m` for blocks
+of `m` nodes), [`denseIntegratedLikelihood_bounds`](../../Peixoto2014Hierarchical/AppendixA.lean#L970) (the two-sided bound), [`sum_log_pairCounts`](../../Peixoto2014Hierarchical/AppendixA.lean#L991).
 
 ### E4. Typos
 
@@ -208,7 +209,7 @@ None.
   multiplicities on `Fin n` whose diagonal counts each self-loop twice; a partition is a labelling
   `Fin n → Fin B`, blocks may be empty (Eq. (7) counts compositions with empty parts). The block
   matrix [`blockMatrix`](../../palomar/Peixoto2014Hierarchical/Challenge.lean#L70) is the paper's `e_rs`, twice the edges when `r = s`, so the block matrices of
-  successive levels are aggregates of one another ([`blockMatrix_comp`](../../Peixoto2014Hierarchical/Model.lean#L33)). [`Bridges.lean`](../../Peixoto2014Hierarchical/Bridges.lean) identifies
+  successive levels are aggregates of one another ([`blockMatrix_comp`](../../Peixoto2014Hierarchical/Model.lean#L34)). [`Bridges.lean`](../../Peixoto2014Hierarchical/Bridges.lean) identifies
   these with the core of the collection's library `NetworkScience`: block sizes, block edges, and
   the successive quotient multigraphs ([`blockMatrix_blockMatrix_adj_eq_adj_quotient_quotient`](../../Peixoto2014Hierarchical/Bridges.lean#L39)).
 - **Hierarchies.** `Hierarchy n` is a chain of labellings from `n` nodes up. The description length
@@ -233,7 +234,7 @@ None.
   - (A8): the bounds and the dense limit of E3; the maximum of (A9) "`≃ -S_t`": within
     `ln ((K, E))` below `-ln Ω`;
   - "both penalties become `∼ B(B + 1) ln N + N ln B`": with the dense BMS penalty measured from the
-    exact entropy ([`penaltyBMS`](../../Peixoto2014Hierarchical/AppendixA.lean#L1529)), `(penalty - N ln B)/ln N` tends to `B(B + 1) - 2 + (B - 1)/2` for
+    exact entropy ([`penaltyBMS`](../../Peixoto2014Hierarchical/AppendixA.lean#L1470)), `(penalty - N ln B)/ln N` tends to `B(B + 1) - 2 + (B - 1)/2` for
     MDL and `B(B + 1) + (B - 1)/2` for dense BMS, as `N → ∞` with `B` fixed and `ln E/ln N → 2`.
 - **Eq. (12).** The paper minimizes Eq. (11) over a real `B`; the formal statement is about every
   minimizer over `B > 0`. For the exact description length, `B` ranges over `σ^L`, the network has
@@ -249,8 +250,8 @@ None.
 - **Bayesian model selection.** The flat Dirichlet law on `K` probabilities is `(K - 1)!` times
   Lebesgue measure on all coordinates but one ([`simplexIntegral`](../../palomar/Peixoto2014Hierarchical/Challenge.lean#L194)). The integrated likelihood (A5)
   is the product of the two integrals of (A4), equal to the joint integral (A3)
-  ([`integratedLikelihood_eq_joint`](../../Peixoto2014Hierarchical/AppendixA.lean#L1502)). The Challenge states Appendix A's conclusion as
-  `P(G, {b_i} | B) = exp(-Σ_{L=1})` ([`integratedLikelihood_eq_exp`](../../Peixoto2014Hierarchical/AppendixA.lean#L1490)), which includes `P > 0`.
+  ([`integratedLikelihood_eq_joint`](../../Peixoto2014Hierarchical/AppendixA.lean#L1443)). The Challenge states Appendix A's conclusion as
+  `P(G, {b_i} | B) = exp(-Σ_{L=1})` ([`integratedLikelihood_eq_exp`](../../Peixoto2014Hierarchical/AppendixA.lean#L1431)), which includes `P > 0`.
 - **Degree-corrected comparisons.** "`S_c + L_c = S_t + L_t`" holds exactly between the sparse closed
   forms (2) and (C3) with Poisson degree laws; "a shorter description length" for other laws is the
   identity with `-∑_r n_r KL(p^r ‖ Poisson)`, strictly negative for laws of finite support.
@@ -277,62 +278,62 @@ standard axioms ([`propext`](https://leanprover-community.github.io/mathlib4_doc
 
 | Label | Lean | Results from prior work used |
 | --- | --- | --- |
-| `c:consistency` | [`sum_blockSizes`](../../Peixoto2014Hierarchical/Model.lean#L49), [`sum_blockMatrix`](../../Peixoto2014Hierarchical/Model.lean#L56), [`levelTotals`](../../Peixoto2014Hierarchical/Model.lean#L87) | – |
-| `c:trivial-min` | [`nestedEntropy_singletons_le`](../../Peixoto2014Hierarchical/Model.lean#L183) | – |
+| `c:consistency` | [`sum_blockSizes`](../../Peixoto2014Hierarchical/Model.lean#L50), [`sum_blockMatrix`](../../Peixoto2014Hierarchical/Model.lean#L57), [`levelTotals`](../../Peixoto2014Hierarchical/Model.lean#L82) | – |
+| `c:trivial-min` | [`nestedEntropy_singletons_le`](../../Peixoto2014Hierarchical/Model.lean#L178) | – |
 | `eq:sm` | [`card_multigraphs`](../../Peixoto2014Hierarchical/Counts.lean#L32) | [`NetworkScience.Multigraph.card_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Multigraphs.lean#L61) |
 | `c:omega-t` | [`card_simpleGraphs`](../../Peixoto2014Hierarchical/Counts.lean#L58) | [`NetworkScience.Multigraph.card_simpleGraph_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/SimpleGraphs.lean#L94) |
-| `c:sizes-count` | [`card_sizeVectors`](../../Peixoto2014Hierarchical/ModelSelection.lean#L34) | – |
-| `c:partition-count` | [`card_labellings_of_sizes`](../../Peixoto2014Hierarchical/ModelSelection.lean#L40) | – |
-| `eq:dli` | [`partitionDL_eq_log_card`](../../Peixoto2014Hierarchical/ModelSelection.lean#L54) | – |
-| `c:uniform-code` | [`log_card_labellings`](../../Peixoto2014Hierarchical/ModelSelection.lean#L76) | – |
-| `eq:dli-approx` | [`partitionDL_bounds`](../../Peixoto2014Hierarchical/ModelSelection.lean#L88), [`log_multichoose_le`](../../Peixoto2014Hierarchical/ModelSelection.lean#L128) | – |
-| `c:uniform-recover` | [`partitionDL_of_uniform`](../../Peixoto2014Hierarchical/ModelSelection.lean#L159) | – |
-| `c:much-smaller` | [`partitionDL_skewed_div_tendsto`](../../Peixoto2014Hierarchical/ModelSelection.lean#L238) | – |
-| `c:poisson` | [`degreeDL_poisson`](../../Peixoto2014Hierarchical/ModelSelection.lean#L295) | – |
-| `c:poisson-equal` | [`sparse_dc_poisson`](../../Peixoto2014Hierarchical/ModelSelection.lean#L393) | – |
-| `c:dc-shorter` | [`sparse_dc_eq_sub_kl`](../../Peixoto2014Hierarchical/ModelSelection.lean#L471), [`sparse_dc_lt`](../../Peixoto2014Hierarchical/ModelSelection.lean#L528) | – |
-| `c:lt-lt-lc` | [`degreeDL_poisson_pos`](../../Peixoto2014Hierarchical/ModelSelection.lean#L578) | – |
-| `c:upper-bound-2013` | [`degreeDL_le_peixoto2013`](../../Peixoto2014Hierarchical/ModelSelection.lean#L600) | – |
-| `c:sc-constant` | [`sparseEntropyC_sub`](../../Peixoto2014Hierarchical/ModelSelection.lean#L688) | – |
-| `eq:dl_flat` | [`descriptionLength_flat`](../../Peixoto2014Hierarchical/ModelSelection.lean#L705) | – |
-| `c:only-difference` | [`flatModelDL_sub_peixoto2013`](../../Peixoto2014Hierarchical/ModelSelection.lean#L730) | – |
-| `c:min-nested-le-flat` | [`iInf_descriptionLength_le_iInf_flat`](../../Peixoto2014Hierarchical/ModelSelection.lean#L771) | – |
+| `c:sizes-count` | [`card_sizeVectors`](../../Peixoto2014Hierarchical/ModelSelection.lean#L35) | – |
+| `c:partition-count` | [`card_labellings_of_sizes`](../../Peixoto2014Hierarchical/ModelSelection.lean#L42) | – |
+| `eq:dli` | [`partitionDL_eq_log_card`](../../Peixoto2014Hierarchical/ModelSelection.lean#L53) | – |
+| `c:uniform-code` | [`log_card_labellings`](../../Peixoto2014Hierarchical/ModelSelection.lean#L75) | – |
+| `eq:dli-approx` | [`partitionDL_bounds`](../../Peixoto2014Hierarchical/ModelSelection.lean#L87), [`log_multichoose_le`](../../Peixoto2014Hierarchical/ModelSelection.lean#L127) | – |
+| `c:uniform-recover` | [`partitionDL_of_uniform`](../../Peixoto2014Hierarchical/ModelSelection.lean#L158) | – |
+| `c:much-smaller` | [`partitionDL_skewed_div_tendsto`](../../Peixoto2014Hierarchical/ModelSelection.lean#L237) | – |
+| `c:poisson` | [`degreeDL_poisson`](../../Peixoto2014Hierarchical/ModelSelection.lean#L294) | – |
+| `c:poisson-equal` | [`sparse_dc_poisson`](../../Peixoto2014Hierarchical/ModelSelection.lean#L392) | – |
+| `c:dc-shorter` | [`sparse_dc_eq_sub_kl`](../../Peixoto2014Hierarchical/ModelSelection.lean#L470), [`sparse_dc_lt`](../../Peixoto2014Hierarchical/ModelSelection.lean#L527) | – |
+| `c:lt-lt-lc` | [`degreeDL_poisson_pos`](../../Peixoto2014Hierarchical/ModelSelection.lean#L577) | – |
+| `c:upper-bound-2013` | [`degreeDL_le_peixoto2013`](../../Peixoto2014Hierarchical/ModelSelection.lean#L599) | – |
+| `c:sc-constant` | [`sparseEntropyC_sub`](../../Peixoto2014Hierarchical/ModelSelection.lean#L687) | – |
+| `eq:dl_flat` | [`descriptionLength_flat`](../../Peixoto2014Hierarchical/ModelSelection.lean#L704) | – |
+| `c:only-difference` | [`flatModelDL_sub_peixoto2013`](../../Peixoto2014Hierarchical/ModelSelection.lean#L729) | – |
+| `c:min-nested-le-flat` | [`iInf_descriptionLength_le_iInf_flat`](../../Peixoto2014Hierarchical/ModelSelection.lean#L770) | – |
 | `c:pp-total` | [`sum_ppMatrix`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L34) | – |
 | `c:pp-c1` | [`ppThreshold_one`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L47) | – |
-| `c:pp-entropy` | [`sparseEntropyT_pp`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L56), [`sparseEntropyT_pp_subdivided`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L114) | – |
-| `c:strong-threshold` | [`strong_threshold`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L149) | – |
-| `c:merge` | [`descriptionLength_merge`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L532) | – |
-| `c:merge-E` | [`descriptionLength_merge_eq`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L561) | – |
-| `c:merge-printed` | [`mergeDelta_lt_printed`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L590) | – |
-| `c:merge-approx` | [`mergeDelta_approx`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L639) | – |
-| `c:merge-threshold` | [`mergeDelta_neg_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L676), [`mergeDelta_pos_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L685) | – |
-| `c:dS-merge` | [`mergeEntropy_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L768) | – |
-| `c:merge-flat` | [`flatModelDL_merge`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L835) | – |
-| `c:merge-flat-dense` | [`flatMergeDelta_strictAnti_edges`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L847), [`flatMergeDelta_strictAnti_nodes`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L866) | – |
-| `eq:bstar` | [`printedDL_minimizer_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L274) | – |
-| `c:dl-opt-exact` | [`regularModelDL_expansion`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L800) | – |
-| `c:dl-opt-printed` | [`printedDL_sub_regularModelDL_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L879) | – |
-| `c:bstar-exact` | [`regular_minimizer_theta`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L1265) | – |
+| `c:pp-entropy` | [`sparseEntropyT_pp`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L56), [`sparseEntropyT_pp_subdivided`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L87) | – |
+| `c:strong-threshold` | [`strong_threshold`](../../Peixoto2014Hierarchical/ResolutionLimit/PlantedPartition.lean#L125) | – |
+| `c:merge` | [`descriptionLength_merge`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L492) | – |
+| `c:merge-E` | [`descriptionLength_merge_eq`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L521) | – |
+| `c:merge-printed` | [`mergeDelta_lt_printed`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L550) | – |
+| `c:merge-approx` | [`mergeDelta_approx`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L599) | – |
+| `c:merge-threshold` | [`mergeDelta_neg_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L636), [`mergeDelta_pos_of`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L645) | – |
+| `c:dS-merge` | [`mergeEntropy_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L708), [`log_two_mul_le_mergeEntropyLimit`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L738) | – |
+| `c:merge-flat` | [`flatModelDL_merge`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L775) | – |
+| `c:merge-flat-dense` | [`flatMergeDelta_strictAnti_edges`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L787), [`flatMergeDelta_strictAnti_nodes`](../../Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L807) | – |
+| `eq:bstar` | [`printedDL_minimizer_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L274), [`printedDL_exists_isMinOn`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L81) | – |
+| `c:dl-opt-exact` | [`regularModelDL_expansion`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L722) | – |
+| `c:dl-opt-printed` | [`printedDL_sub_regularModelDL_tendsto`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L801) | – |
+| `c:bstar-exact` | [`regular_minimizer_theta`](../../Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L1187) | – |
 | `c:moves-construct` | [`Move.reachable`](../../Peixoto2014Hierarchical/Algorithm.lean#L63), [`Move.reachable_nonincreasing`](../../Peixoto2014Hierarchical/Algorithm.lean#L103) | – |
 | `c:resize-local` | [`descriptionLength_resize`](../../Peixoto2014Hierarchical/Algorithm.lean#L123), [`descriptionLength_resize_top`](../../Peixoto2014Hierarchical/Algorithm.lean#L143), [`levelDL_resize`](../../Peixoto2014Hierarchical/Algorithm.lean#L156) | – |
 | `c:same-networks` | [`descriptionLength_sub_of_same_lowest`](../../Peixoto2014Hierarchical/Benchmarks.lean#L25) | – |
-| `eq:st` | [`denseEntropyT_sub_entropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L346) | – |
-| `eq:st_s_a` | [`sparseEntropyT_sub_denseEntropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L427) | [`Peixoto2012.equation7`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L483) |
-| `c:bern-max` | [`denseLikelihood_isGreatest`](../../Peixoto2014Hierarchical/AppendixA.lean#L784) | – |
-| `c:refine-likelihood` | [`denseEntropyT_le_comp`](../../Peixoto2014Hierarchical/AppendixA.lean#L817) | – |
-| `eq:A7` | [`log_denseIntegratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L977) | – |
-| `eq:bms_dense` | [`denseIntegratedLikelihood_bounds`](../../Peixoto2014Hierarchical/AppendixA.lean#L1022), [`sum_log_pairCounts`](../../Peixoto2014Hierarchical/AppendixA.lean#L1043), [`denseIntegratedLikelihood_dense_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1170) | – |
-| `c:dense-degree` | [`avgDegree_half`](../../Peixoto2014Hierarchical/AppendixA.lean#L1275) | – |
-| `eq:il_summary` | [`integratedLikelihood_eq_joint`](../../Peixoto2014Hierarchical/AppendixA.lean#L1502) | – |
-| `eq:A6` | [`log_partitionPrior`](../../Peixoto2014Hierarchical/AppendixA.lean#L1308) | – |
-| `c:sparse-max` | [`sparseLikelihood_max_bounds`](../../Peixoto2014Hierarchical/AppendixA.lean#L1337) | – |
-| `eq:bms_sparse` | [`sparseIntegratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L1407) | – |
-| `c:bms-equals-mdl` | [`log_integratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L1445), [`integratedLikelihood_eq_exp`](../../Peixoto2014Hierarchical/AppendixA.lean#L1490) | – |
-| `c:dense-penalties` | [`penalty_mdl_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1537), [`penalty_bms_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1579) | – |
+| `eq:st` | [`denseEntropyT_sub_entropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L178) | – |
+| `eq:st_s_a` | [`sparseEntropyT_sub_denseEntropyT`](../../Peixoto2014Hierarchical/Entropies.lean#L261) | [`Peixoto2012.equation7`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L483) |
+| `c:bern-max` | [`denseLikelihood_isGreatest`](../../Peixoto2014Hierarchical/AppendixA.lean#L732) | – |
+| `c:refine-likelihood` | [`denseEntropyT_le_comp`](../../Peixoto2014Hierarchical/AppendixA.lean#L765) | – |
+| `eq:A7` | [`log_denseIntegratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L925) | – |
+| `eq:bms_dense` | [`denseIntegratedLikelihood_bounds`](../../Peixoto2014Hierarchical/AppendixA.lean#L970), [`sum_log_pairCounts`](../../Peixoto2014Hierarchical/AppendixA.lean#L991), [`denseIntegratedLikelihood_dense_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1118) | – |
+| `c:dense-degree` | [`avgDegree_half`](../../Peixoto2014Hierarchical/AppendixA.lean#L1223) | – |
+| `eq:il_summary` | [`integratedLikelihood_eq_joint`](../../Peixoto2014Hierarchical/AppendixA.lean#L1443) | – |
+| `eq:A6` | [`log_partitionPrior`](../../Peixoto2014Hierarchical/AppendixA.lean#L1248) | – |
+| `c:sparse-max` | [`sparseLikelihood_max_bounds`](../../Peixoto2014Hierarchical/AppendixA.lean#L1277) | – |
+| `eq:bms_sparse` | [`sparseIntegratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L1347) | – |
+| `c:bms-equals-mdl` | [`log_integratedLikelihood`](../../Peixoto2014Hierarchical/AppendixA.lean#L1384), [`integratedLikelihood_eq_exp`](../../Peixoto2014Hierarchical/AppendixA.lean#L1431) | – |
+| `c:dense-penalties` | [`penalty_mdl_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1478), [`penalty_bms_tendsto`](../../Peixoto2014Hierarchical/AppendixA.lean#L1521) | – |
 | `c:vi-zero` | [`variationOfInformation_nonneg`](../../Peixoto2014Hierarchical/AppendixB.lean#L153), [`variationOfInformation_eq_zero_iff`](../../Peixoto2014Hierarchical/AppendixB.lean#L165) | – |
-| `eq:smd_a` | [`card_directedMultigraphs`](../../Peixoto2014Hierarchical/AppendixC.lean#L69) | [`NetworkScience.Multigraph.Directed.card_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Directed.lean#L73) |
-| `eq:std_a` | [`directedDenseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L91) | [`Peixoto2012.equation8`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Count.lean#L339), [`Peixoto2012.equation9`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L605) |
-| `eq:std_s_a` | [`directedSparseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L122) | [`Peixoto2012.equation7_directed`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L590) |
+| `eq:smd_a` | [`card_directedMultigraphs`](../../Peixoto2014Hierarchical/AppendixC.lean#L68) | [`NetworkScience.Multigraph.Directed.card_blockEdges_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Count/Directed.lean#L73) |
+| `eq:std_a` | [`directedDenseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L90) | [`Peixoto2012.equation8`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Count.lean#L339), [`Peixoto2012.equation9`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L605) |
+| `eq:std_s_a` | [`directedSparseEntropy_bounds`](../../Peixoto2014Hierarchical/AppendixC.lean#L123) | [`Peixoto2012.equation7_directed`](https://github.com/formal-network-science/lean4-peixoto2012/blob/8414cbeb24336945318fdfec3a8fe552bb04b1fe/Peixoto2012/SimpleGraphs/Standard.lean#L590) |
 
 The route check compares each proof with the results that the paper's derivation uses; every
 difference is recorded in [`route_differences.tsv`](route_differences.tsv) with its reason. Most
@@ -461,10 +462,9 @@ are the method of types, exact rather than asymptotic.
 
 - [`Peixoto2014Hierarchical/Basic/`](../../Peixoto2014Hierarchical/Basic) holds the general
   mathematics this paper needs, in Mathlib's namespaces: the method of types (`InformationTheory`),
-  the counts of labellings by block sizes (`Combinatorics`), Stirling's bounds with the
-  half-logarithm, and the entropy of the Poisson law. Each depends only on Mathlib. The Dirichlet
-  integral over the simplex and the Dirichlet law, written for this paper, are in the collection's
-  library ([`NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean)), which other papers share.
+  Stirling's bounds with the half-logarithm, and the entropy of the Poisson law. Each depends only
+  on Mathlib. The Dirichlet integral over the simplex and the Dirichlet law, written for this
+  paper, are in the collection's library ([`NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean)), which other papers share.
 - [`Peixoto2014Hierarchical/External/Peixoto2013/`](../../Peixoto2014Hierarchical/External/Peixoto2013)
   states the description lengths of Peixoto 2013 that the paper compares with, for a formalization
   of that paper to bridge to.

@@ -3,7 +3,6 @@ module
 public import Peixoto2014Hierarchical.Entropies
 public import Peixoto2014Hierarchical.ModelSelection
 public import Peixoto2014Hierarchical.Counts
-public import Peixoto2014Hierarchical.Basic.Combinatorics.Enumerative.Labellings
 public import NetworkScience.Count.Directed
 
 /-! # Appendix C: directed and undirected networks
@@ -93,11 +92,13 @@ theorem directedDenseEntropy_bounds {B : ℕ} (e : Matrix (Fin B) (Fin B) ℕ) (
     Real.log (omegaTDirected e n) ≤ directedDenseEntropy e n ∧
       directedDenseEntropy e n ≤
         Real.log (omegaTDirected e n) + ∑ r, ∑ s, Real.log ((n r * n s : ℕ) + 1) := by
-  obtain ⟨b, hb⟩ := Fintype.exists_labelling_card_fibres_eq (α := Fin (∑ r, n r)) n (by simp)
+  obtain ⟨b, hb⟩ := Finset.card_pos.1 <| by
+    rw [ProbabilityTheory.card_countVec_eq (∑ r, n r) n, ite_eq_left rfl]
+    exact Nat.multinomial_pos _ _
   have hbfun : Peixoto2012.blockSize b = n := by
     funext r
     rw [Peixoto2012.blockSize, Nat.card_eq_fintype_card, Fintype.card_subtype]
-    exact hb r
+    exact congrFun (mem_filter.1 hb).2 r
   have h9 := Peixoto2012.equation9 b (e := e) (by rw [hbfun]; exact hle)
   have h8 := Peixoto2012.equation8 b e
   rw [hbfun] at h9 h8

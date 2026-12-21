@@ -1,6 +1,7 @@
 module
 
 public import Peixoto2014Hierarchical.ModelSelection
+public import Peixoto2014Hierarchical.Bridges
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
@@ -10,6 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
 public import Peixoto2014Hierarchical.Basic.InformationTheory.MethodOfTypes
 public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
+public import Peixoto2012.SimpleGraphs.Standard
+public import Peixoto2012.Multigraphs.Count
 
 /-! # Appendix A: Bayesian model selection
 
@@ -17,7 +20,7 @@ public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactori
   `n_r n_r`), is maximized by `p_rs = e_rs / (n_r n_s)`, with maximum `e^{-S_t}`, `S_t` the closed
   form of Eq. (1) (`denseLikelihood_isGreatest`).
 * The integrated likelihood, defined as the product (A5) of the two integrals of Eq. (A4), is the
-  joint integral (A3) (`integratedLikelihood_eq_joint`, by `setIntegral_prod_mul_eq`).
+  joint integral (A3) (`integratedLikelihood_eq_joint`).
 * With the flat Dirichlet prior on the block probabilities, `ln P({b_i} | B) = -L^0_t`,
   Eq. (A6) (`log_partitionPrior`).
 * With the flat prior on `p_rs`, the integrated dense likelihood is a product of Beta integrals,
@@ -131,34 +134,11 @@ theorem appA_blockMatrix_isSymm {N B : ℕ} (G : SimpleGraph (Fin N)) [Decidable
   refine Finset.sum_comm.trans (sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_)
   exact G.isSymm_adjMatrix.apply i j
 
-/-- For a symmetric array with zero diagonal, the sum over a square block of indices is even:
-`∑_{i, j ∈ S} A_ij = 2 ∑_{i > j ∈ S} A_ij`. -/
-theorem appA_even_sum_sum {N : ℕ} (A : Fin N → Fin N → ℕ) (hA : ∀ i j, A i j = A j i)
-    (h0 : ∀ i, A i i = 0) (S : Finset (Fin N)) : Even (∑ i ∈ S, ∑ j ∈ S, A i j) := by
-  let F : Fin N → Fin N → ℕ := fun i j => if i ∈ S ∧ j ∈ S then A i j else 0
-  have hF : ∑ i ∈ S, ∑ j ∈ S, A i j = ∑ i, ∑ j, F i j := by
-    rw [← Finset.sum_subset (subset_univ S) (fun i _ hi => ?_)]
-    · refine sum_congr rfl fun i hi => ?_
-      rw [← Finset.sum_subset (subset_univ S) (fun j _ hj => ?_)]
-      · exact sum_congr rfl fun j hj => by simp [F, hi, hj]
-      · simp [F, hj]
-    · exact sum_eq_zero fun j _ => by simp [F, hi]
-  rw [hF, appA_sum_sum_eq_sum_blockPair]
-  refine ⟨∑ x : BlockPair N, if x.1.1 = x.1.2 then 0 else F x.1.1 x.1.2, ?_⟩
-  rw [← sum_add_distrib]
-  refine sum_congr rfl fun x _ => ?_
-  by_cases h : x.1.1 = x.1.2
-  · simp [h, F, h0]
-  · simp only [h, ite_false, F]
-    rw [hA x.1.2 x.1.1]
-    congr 1
-    exact if_congr and_comm rfl rfl
-
 /-- The diagonal entries of the block matrix of a graph are even. -/
 theorem appA_even_blockMatrix_diag {N B : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
     (b : Fin N → Fin B) (r : Fin B) : Even (blockMatrix (G.adjMatrix ℕ) b r r) :=
-  appA_even_sum_sum (fun i j => G.adjMatrix ℕ i j) (fun i j => G.isSymm_adjMatrix.apply j i)
-    (fun i => by simp) _
+  congrFun₂ (blockMatrix_adjMatrix_eq_blockEdges G b) r r ▸
+    (NetworkScience.Multigraph.ofSimpleGraph G).even_blockEdges_self b r
 
 /-- For a symmetric block matrix with even diagonal, `2 ∑_{r ≥ s} m_rs = ∑_rs e_rs`. -/
 theorem appA_two_mul_sum_pairCount {B : ℕ} (e : Matrix (Fin B) (Fin B) ℕ) (he : e.IsSymm)
@@ -290,33 +270,7 @@ theorem appA_prod_pow_le_prod_div_pow {ι : Type*} [Fintype ι] (m : ι → ℕ)
     _ = (∑ i, q i) * M - M := by rw [sum_sub_distrib, sum_mul]; simp [M]
     _ ≤ 0 := by nlinarith
 
-/-- `L! E! / (L + E)! = ((L + 1, E))⁻¹`. -/
-theorem appA_factorial_mul_div_eq_inv_multichoose (L E : ℕ) :
-    (L.factorial : ℝ) * E.factorial / (L + E).factorial =
-      (((L + 1).multichoose E : ℕ) : ℝ)⁻¹ := by
-  have h := Nat.add_choose_mul_factorial_mul_factorial L E
-  rw [Nat.multichoose_eq, show L + 1 + E - 1 = L + E by omega]
-  have hL : (0 : ℝ) < L.factorial := by exact_mod_cast L.factorial_pos
-  have hE : (0 : ℝ) < E.factorial := by exact_mod_cast E.factorial_pos
-  have h' : (((L + E).choose E : ℕ) : ℝ) * L.factorial * E.factorial = (L + E).factorial := by
-    exact_mod_cast h
-  rw [← h']
-  have : (0 : ℝ) < ((L + E).choose E : ℕ) := by exact_mod_cast Nat.choose_pos (by omega)
-  field_simp
-
-/-- `((K, E)) > 0` for `K ≥ 1`. -/
-theorem appA_multichoose_pos {K : ℕ} (hK : 1 ≤ K) (E : ℕ) : 0 < K.multichoose E := by
-  rw [Nat.multichoose_eq]
-  exact Nat.choose_pos (by omega)
-
-
 /-! ### Binary entropy, the log-sum inequality and Beta integrals -/
-
-/-- `H_b(p) = -p ln p - (1 - p) ln(1 - p)`. -/
-theorem appA_binEntropy_eq (p : ℝ) :
-    Real.binEntropy p = -(p * Real.log p) - (1 - p) * Real.log (1 - p) := by
-  simp only [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, Real.negMulLog_def]
-  ring
 
 /-- The log-sum inequality: for `a_i ≥ 0`, `b_i ≥ 0`, and `a_i = 0` wherever `b_i = 0`,
 `(∑ a) ln((∑ a) / (∑ b)) ≤ ∑ a_i ln(a_i / b_i)` (Jensen's inequality for the convex function
@@ -370,7 +324,7 @@ theorem appA_mul_binEntropy_div (x y : ℝ) :
       -(y * Real.log (y / x) + (x - y) * Real.log ((x - y) / x)) := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp
-  · rw [appA_binEntropy_eq, show 1 - y / x = (x - y) / x by field_simp]
+  · rw [Peixoto2012.equation3, show 1 - y / x = (x - y) / x by field_simp]
     field_simp
     ring
 
@@ -424,7 +378,7 @@ theorem appA_rpow_mul_rpow_eq {a M : ℝ} (ha : 0 ≤ a) (haM : a ≤ M) :
       have hq : 0 < 1 - a / M := by rw [sub_pos, div_lt_one hM]; exact haM
       rw [Real.rpow_def_of_pos hp, Real.rpow_def_of_pos hq, ← Real.exp_add]
       congr 1
-      rw [appA_binEntropy_eq]
+      rw [Peixoto2012.equation3]
       have h1 : M * (a / M) = a := by field_simp
       have h2 : M * (1 - a / M) = M - a := by field_simp
       linear_combination (-Real.log (a / M)) * h1 + (-Real.log (1 - a / M)) * h2
@@ -450,7 +404,7 @@ theorem appA_rpow_mul_rpow_le {a M p : ℝ} (ha : 0 ≤ a) (haM : a ≤ M) (hp0 
         have e4 : M * (1 - a / M) = M - a := by field_simp
         have hexp : -(M * Real.binEntropy (a / M)) =
             a * Real.log (a / M) + (M - a) * Real.log (1 - a / M) := by
-          rw [appA_binEntropy_eq]
+          rw [Peixoto2012.equation3]
           linear_combination (Real.log (a / M)) * e3 + (Real.log (1 - a / M)) * e4
         rw [hexp]
         linear_combination h1 + h2
@@ -529,7 +483,7 @@ theorem appA_log_integral_ge {M : ℝ} {m : ℕ}
     have hC : (0 : ℝ) < K.choose m := by exact_mod_cast Nat.choose_pos hmK
     rw [appA_integral_beta_nat hmK, one_div, Real.log_inv,
       Real.log_mul (by positivity) hC.ne']
-    have h1 := (Nat.log_choose_le_mul_binEntropy hmK).1
+    have h1 := Real.log_choose_le_mul_binEntropy hmK
     have h2 : Real.log ((K : ℝ) + 1) ≤ Real.log ((K : ℝ) + 2) :=
       Real.log_le_log (by positivity) (by linarith)
     linarith
@@ -555,7 +509,7 @@ theorem appA_log_integral_ge {M : ℝ} {m : ℕ}
     have hpos : 0 < (((K + 1 : ℕ) : ℝ) + 1) * ((K + 1).choose m : ℝ) := by positivity
     have hlog := Real.log_le_log (inv_pos.mpr hpos) hcomp
     rw [Real.log_inv, Real.log_mul (by positivity) hC.ne'] at hlog
-    have h1 := (Nat.log_choose_le_mul_binEntropy (show m ≤ K + 1 by omega)).1
+    have h1 := Real.log_choose_le_mul_binEntropy (show m ≤ K + 1 by omega)
     have hconc := appA_mul_binEntropy_sub_le (Nat.cast_nonneg m)
       (show (m : ℝ) < K + 1 / 2 by linarith) (show (K : ℝ) + 1 / 2 ≤ ((K + 1 : ℕ) : ℝ) by
         push_cast; linarith)
@@ -640,12 +594,6 @@ theorem appA_multichoose_two_cast (B : ℕ) : ((B.multichoose 2 : ℕ) : ℝ) = 
   rw [appA_card_blockPair] at h
   have h' : (2 : ℝ) * (B.multichoose 2 : ℕ) = B * B + B := by exact_mod_cast h
   linarith
-
-/-- `ln(B m) → ∞`. -/
-theorem appA_tendsto_log_mul (B : ℕ) (hB : 1 ≤ B) :
-    Tendsto (fun m : ℕ => Real.log (B * m)) atTop atTop := by
-  have hB' : (0 : ℝ) < B := by exact_mod_cast hB
-  exact Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop.const_mul_atTop hB')
 
 /-- `ln(m^2 + 1) = 2 ln m + O(1)` and `ln(m^2/2 + 1) = 2 ln m + O(1)` for `m ≥ 1`. -/
 theorem appA_abs_log_sq_add_one_sub_le {m : ℕ} (hm : 1 ≤ m) :
@@ -1283,14 +1231,6 @@ theorem avgDegree_half {B : ℕ} (n : Fin B → ℕ) (hN : 0 < ∑ r, n r) :
 
 /-! ### The factorization, Eqs. (A3)-(A5) -/
 
-/-- The integral over a product of sets of a product of functions of each coordinate is the
-product of the two integrals: the step from Eq. (A3) to Eq. (A4). -/
-theorem setIntegral_prod_mul_eq {X Y : Type*} [MeasureSpace X] [MeasureSpace Y]
-    [SigmaFinite (volume : Measure X)] [SigmaFinite (volume : Measure Y)]
-    (S : Set X) (T : Set Y) (f : X → ℝ) (g : Y → ℝ) :
-    ∫ z in S ×ˢ T, f z.1 * g z.2 = (∫ x in S, f x) * ∫ y in T, g y := by
-  rw [Measure.volume_eq_prod, ← Measure.prod_restrict, integral_prod_mul]
-
 /-! ### The partition prior, Eq. (A6) -/
 
 /-- The integral of Eq. (A6): `B! ∫ ∏_r p_r^{n_r} = B! ∏_r n_r! / (N + B)!`. -/
@@ -1321,7 +1261,7 @@ theorem log_partitionPrior {N B : ℕ} (b : Fin N → Fin (B + 1)) :
     rw [add_comm B N, mul_assoc, mul_comm B.factorial, ← mul_assoc] at this
     exact_mod_cast this
   have hmcpos : (0 : ℝ) < (B + 1).multichoose N := by
-    exact_mod_cast appA_multichoose_pos (by omega) N
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose (B + 1) N (by omega)).1
   unfold partitionDL
   rw [Real.log_div (by positivity) hNB.ne', Real.log_mul hB.ne' hprod.ne', Real.log_prod
     (fun r _ => by positivity), ← hmc, Real.log_mul (by positivity) hB.ne',
@@ -1431,12 +1371,11 @@ theorem sparseIntegratedLikelihood {N B : ℕ} (G : SimpleGraph (Fin N)) [Decida
   unfold simplexIntegral
   rw [integral_const_mul]
   unfold simplexIntegral at hint
-  rw [hint, hL, mul_inv, ← appA_factorial_mul_div_eq_inv_multichoose,
-    show #G.edgeFinset + (L + 1) - 1 = L + #G.edgeFinset by omega, Nat.add_sub_cancel]
+  rw [hint, hL, Nat.multichoose_eq (L + 1),
+    show L + 1 + #G.edgeFinset - 1 = L + #G.edgeFinset by omega, ← Nat.choose_symm_add,
+    Nat.cast_add_choose, show #G.edgeFinset + (L + 1) - 1 = L + #G.edgeFinset by omega,
+    Nat.add_sub_cancel]
   field_simp
-
-theorem card_blockPair (B : ℕ) : Fintype.card (BlockPair B) = B.multichoose 2 := by
-  exact appA_card_blockPair B
 
 /-- **Appendix A** (`peixoto2014-hierarchical:c:bms-equals-mdl`): "by inserting Eq. (A11) into
 Eq. (A5), and comparing with Eq. (10), we see that `ln P(G, {b_i} | B) = -Σ_{L=1}`, and we
@@ -1450,7 +1389,8 @@ theorem log_integratedLikelihood {N B : ℕ} (G : SimpleGraph (Fin N)) [Decidabl
   have hΩ : (0 : ℝ) < omegaT (blockMatrix (G.adjMatrix ℕ) b) (blockSizes b) := by
     exact_mod_cast appA_omegaT_pos G b
   have hC : (0 : ℝ) < (((B + 1).multichoose 2).multichoose (#G.edgeFinset) : ℕ) := by
-    exact_mod_cast appA_multichoose_pos (appA_multichoose_pos (by omega) 2) _
+    have hK := (Peixoto2012.count_choose_le_multichoose (B + 1) 2 (by omega)).1
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ #G.edgeFinset (by omega)).1
   have hP : (0 : ℝ) <
       B.factorial * simplexIntegral (0 : Fin (B + 1)) (partitionLikelihood (blockSizes b)) := by
     rw [appA_partitionPrior_eq]
@@ -1471,7 +1411,8 @@ theorem integratedLikelihood_pos {N B : ℕ} (G : SimpleGraph (Fin N)) [Decidabl
   have hΩ : (0 : ℝ) < omegaT (blockMatrix (G.adjMatrix ℕ) b) (blockSizes b) := by
     exact_mod_cast appA_omegaT_pos G b
   have hC : (0 : ℝ) < (((B + 1).multichoose 2).multichoose (#G.edgeFinset) : ℕ) := by
-    exact_mod_cast appA_multichoose_pos (appA_multichoose_pos (by omega) 2) _
+    have hK := (Peixoto2012.count_choose_le_multichoose (B + 1) 2 (by omega)).1
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ #G.edgeFinset (by omega)).1
   have hP : (0 : ℝ) <
       B.factorial * simplexIntegral (0 : Fin (B + 1)) (partitionLikelihood (blockSizes b)) := by
     rw [appA_partitionPrior_eq]
@@ -1509,7 +1450,7 @@ theorem integratedLikelihood_eq_joint {N B : ℕ} (G : SimpleGraph (Fin N)) [Dec
             (simplexPoint _ z.1) *
           partitionLikelihood (blockSizes b) (simplexPoint _ z.2) *
           ((Fintype.card (BlockPair (B + 1)) - 1).factorial * B.factorial) := by
-  rw [integral_mul_const, setIntegral_prod_mul_eq (f := fun x =>
+  rw [integral_mul_const, Measure.volume_eq_prod, setIntegral_prod_mul (f := fun x =>
       sparseLikelihood (blockMatrix (G.adjMatrix ℕ) b) (blockSizes b) #G.edgeFinset
         (simplexPoint _ x)) (g := fun y => partitionLikelihood (blockSizes b) (simplexPoint _ y))]
   unfold integratedLikelihood simplexIntegral
@@ -1539,10 +1480,11 @@ theorem penalty_mdl_tendsto (B : ℕ) (hB : 1 ≤ B) (E : ℕ → ℕ)
     Tendsto (fun m => (penaltyMDL B m (E m) - (B * m : ℕ) * Real.log B) / Real.log (B * m))
       atTop (𝓝 ((B : ℝ) * (B + 1) - 2 + ((B : ℝ) - 1) / 2)) := by
   set K := B.multichoose 2 with hKdef
-  have hK : 1 ≤ K := appA_multichoose_pos hB 2
+  have hK : 1 ≤ K := (Peixoto2012.count_choose_le_multichoose B 2 (by omega)).1
   have hKc : ((K - 1 : ℕ) : ℝ) = B * (B + 1) / 2 - 1 := by
     rw [Nat.cast_sub hK, hKdef, appA_multichoose_two_cast]; simp
-  have hg := appA_tendsto_log_mul B hB
+  have hg : Tendsto (fun m : ℕ => Real.log (B * m)) atTop atTop :=
+    Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop.const_mul_atTop (by positivity))
   have hEpos : ∀ᶠ m in atTop, 1 ≤ E m := by
     filter_upwards [hE.eventually (lt_mem_nhds (show (1 : ℝ) < 2 by norm_num)),
       hg.eventually_gt_atTop 0] with m hm hgm
@@ -1579,7 +1521,8 @@ theorem penalty_mdl_tendsto (B : ℕ) (hB : 1 ≤ B) (E : ℕ → ℕ)
 theorem penalty_bms_tendsto (B : ℕ) (hB : 1 ≤ B) :
     Tendsto (fun m => (penaltyBMS B m - (B * m : ℕ) * Real.log B) / Real.log (B * m))
       atTop (𝓝 ((B : ℝ) * (B + 1) + ((B : ℝ) - 1) / 2)) := by
-  have hg := appA_tendsto_log_mul B hB
+  have hg : Tendsto (fun m : ℕ => Real.log (B * m)) atTop atTop :=
+    Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop.const_mul_atTop (by positivity))
   have hB' : (1 : ℝ) ≤ B := by exact_mod_cast hB
   have hc : ((B * (B - 1) / 2 : ℕ) : ℝ) = B * (B - 1) / 2 := by
     rw [Nat.cast_div_charZero (even_iff_two_dvd.mp (Nat.even_mul_pred_self B)), Nat.cast_mul,

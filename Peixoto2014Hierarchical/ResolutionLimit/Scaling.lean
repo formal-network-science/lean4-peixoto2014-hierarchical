@@ -1,6 +1,6 @@
 module
 
-public import Peixoto2014Hierarchical.ModelSelection
+public import Peixoto2014Hierarchical.AppendixA
 public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -314,7 +314,7 @@ theorem scaling_complete_level (σ L : ℕ) {m : ℕ} (f : Fin m → Fin (σ ^ L
 theorem regularHierarchy_complete (σ L n : ℕ) : (regularHierarchy σ L n).Complete :=
   scaling_complete_level σ L _
 
-/-! ### The exact value as a sum over the levels -/
+/-! ### The exact value, level by level -/
 
 /-- Grouping `B n` consecutive nodes by `i ↦ i / n` gives `B` blocks of `n` nodes each. -/
 theorem scaling_blockSizes_div {B n : ℕ} (g : Fin (B * n) → Fin B)
@@ -437,56 +437,6 @@ theorem scaling_partitionTerms_regularHierarchy (σ L n : ℕ) :
     rw [h]
     rfl
 
-
-/-- The upper entropy of the regular hierarchy as a sum over the levels: the level with `σ^j`
-blocks of `σ` nodes each, whose blocks hold `q σ^{L-j}` edges, contributes
-`σ^j ln ((((σ, 2)), q σ^{L-j}))`. -/
-theorem scaling_upperEntropy_eq_sum (σ L q : ℕ) :
-    upperEntropy (regularAbove σ L) (isolatedBlocks (σ ^ L) q) =
-      ∑ j ∈ range L, (σ : ℝ) ^ j * Real.log ((σ.multichoose 2).multichoose (q * σ ^ (L - j))) := by
-  induction L generalizing q with
-  | zero => show (0 : ℝ) = _; simp
-  | succ L ih =>
-    rw [scaling_upperEntropy_succ, ih (σ * q), Finset.sum_range_succ, add_comm]
-    congr 1
-    · apply Finset.sum_congr rfl
-      intro j hj
-      have hj' : L + 1 - j = (L - j) + 1 := by have := Finset.mem_range.1 hj; omega
-      rw [show σ * q * σ ^ (L - j) = q * σ ^ (L + 1 - j) by rw [hj', pow_succ]; ring]
-    · rw [Nat.add_sub_cancel_left, pow_one, mul_comm q σ]
-
-/-- The partition terms of the regular hierarchy above its lowest level, as a sum: for
-`1 ≤ j ≤ L - 1`, the level of `σ^{j+1}` nodes in `σ^j` groups of `σ` contributes
-`ln ((σ^j, σ^{j+1})) + ln σ^{j+1}! - σ^j ln σ!` (the top level, of `σ` nodes in one group, has
-no partition term). -/
-theorem scaling_partitionTerms_eq_sum (σ L : ℕ) :
-    partitionTerms (regularAbove σ L) = ∑ j ∈ Finset.Ico 1 L,
-      (Real.log ((σ ^ j).multichoose (σ ^ (j + 1))) + Real.log (σ ^ (j + 1)).factorial -
-        σ ^ j * Real.log σ.factorial) := by
-  induction L with
-  | zero => show (0 : ℝ) = _; simp
-  | succ L ih =>
-    rcases L with _ | L
-    · rw [scaling_partitionTerms_one]; simp
-    · obtain ⟨g, hg, h⟩ := scaling_partitionTerms_succ_succ σ L
-      rw [h, scaling_partitionDL_up σ (L + 1) g hg,
-        Finset.sum_Ico_succ_top (show 1 ≤ L + 1 by omega), ih, add_comm]
-
-/-- The exact model description length of the regular hierarchy of depth `L` over `σ^L`
-isolated blocks of `n` nodes and `q` edges, as a finite sum: the entropies of the upper levels,
-the partition description length of the lowest level, and those of the levels above it. -/
-theorem scaling_regularModelDL_eq_sum (σ L n q : ℕ) :
-    regularModelDL σ L n q =
-      ∑ j ∈ range L, (σ : ℝ) ^ j * Real.log ((σ.multichoose 2).multichoose (q * σ ^ (L - j))) +
-      (Real.log ((σ ^ L).multichoose (σ ^ L * n)) + Real.log (σ ^ L * n).factorial -
-        σ ^ L * Real.log n.factorial) +
-      ∑ j ∈ Finset.Ico 1 L, (Real.log ((σ ^ j).multichoose (σ ^ (j + 1))) +
-        Real.log (σ ^ (j + 1)).factorial - σ ^ j * Real.log σ.factorial) := by
-  unfold regularModelDL
-  rw [scaling_partitionTerms_regularHierarchy, scaling_upperEntropy_eq_sum,
-    scaling_partitionDL_lowest, scaling_partitionTerms_eq_sum]
-  ring
-
 /-! ### Bounds on each level -/
 
 /-- `m ln m - m ≤ ln m! ≤ m ln m`. -/
@@ -501,34 +451,6 @@ theorem scaling_log_factorial_near (m : ℕ) :
     have h2pi : 0 ≤ Real.log (2 * Real.pi) :=
       Real.log_nonneg (by nlinarith [Real.two_le_pi])
     constructor <;> linarith
-
-/-- Stirling's formula with the half-logarithm term: the remainder lies in `[0, 1]`. -/
-theorem scaling_stirling (m : ℕ) (hm : 1 ≤ m) :
-    0 ≤ Real.log m.factorial - (m * Real.log m - m + Real.log m / 2) ∧
-      Real.log m.factorial - (m * Real.log m - m + Real.log m / 2) ≤ 1 := by
-  obtain ⟨h1, h2⟩ := Real.log_factorial_bounds m hm
-  have h2pi : 0 ≤ Real.log (2 * Real.pi) :=
-    Real.log_nonneg (by nlinarith [Real.two_le_pi])
-  constructor <;> linarith
-
-/-- For a fixed `K ≥ 1` and `m ≥ 1`, `ln ((K, m)) = (K - 1) ln m + O(1)`. -/
-theorem scaling_log_multichoose_fixed (K m : ℕ) (hK : 1 ≤ K) (hm : 1 ≤ m) :
-    |Real.log (K.multichoose m) - ((K - 1 : ℕ) : ℝ) * Real.log m| ≤
-      ((K - 1 : ℕ) : ℝ) * Real.log (K + 1) + Real.log (K - 1).factorial := by
-  obtain ⟨h1, h2⟩ := Real.log_multichoose_bounds K m hK
-  have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
-  have hk0 : (0 : ℝ) ≤ ((K - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
-  have hf0 : 0 ≤ Real.log (K - 1).factorial := Real.log_natCast_nonneg _
-  have hl1 : Real.log m ≤ Real.log (m + 1) := Real.log_le_log (by linarith) (by linarith)
-  have hl2 : Real.log (m + K) ≤ Real.log (K + 1) + Real.log m := by
-    rw [← Real.log_mul (by linarith) (by linarith)]
-    exact Real.log_le_log (by linarith) (by nlinarith)
-  have hK1 : 0 ≤ Real.log ((K : ℝ) + 1) := Real.log_nonneg (by linarith)
-  have e1 := mul_le_mul_of_nonneg_left hl1 hk0
-  have e2 := mul_le_mul_of_nonneg_left hl2 hk0
-  rw [abs_le]
-  constructor <;> nlinarith
 
 /-- `ln ((B, B n))` is `B ln n` up to `O(B + ln(B n + 1))`. -/
 theorem scaling_log_multichoose_lowest (B n : ℕ) (hB : 1 ≤ B) (hn : 1 ≤ n) :
@@ -652,7 +574,7 @@ theorem scaling_upperEntropy_bound (σ : ℕ) (hσ : 2 ≤ σ) :
     rw [scaling_upperEntropy_succ]
     have hσq : 1 ≤ σ * q := Nat.one_le_iff_ne_zero.2 (by positivity)
     have IH := ih (σ * q) hσq
-    have hA := scaling_log_multichoose_fixed K (σ * q) hK hσq
+    have hA := appA_abs_log_multichoose_sub_le hK hσq
     have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
     have hlog : Real.log ((σ * q : ℕ) : ℝ) = Real.log σ + Real.log q := by
       push_cast; exact Real.log_mul (by linarith) (by linarith)
@@ -776,8 +698,8 @@ theorem scaling_partitionDL_lowest_bound (σ L n : ℕ) (hσ : 1 ≤ σ) (hn : 1
   have hB : 1 ≤ σ ^ L := Nat.one_le_pow _ _ hσ
   have hN : 1 ≤ σ ^ L * n := Nat.one_le_iff_ne_zero.2 (by positivity)
   obtain ⟨m0, m1⟩ := scaling_log_multichoose_lowest (σ ^ L) n hB hn
-  obtain ⟨sN0, sN1⟩ := scaling_stirling (σ ^ L * n) hN
-  obtain ⟨sn0, sn1⟩ := scaling_stirling n hn
+  obtain ⟨sN0, sN1⟩ := appA_log_factorial_bounds (σ ^ L * n) hN
+  obtain ⟨sn0, sn1⟩ := appA_log_factorial_bounds n hn
   push_cast at m0 m1 sN0 sN1 hB
   have hσ' : (1 : ℝ) ≤ σ := by exact_mod_cast hσ
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn

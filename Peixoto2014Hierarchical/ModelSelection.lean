@@ -2,10 +2,11 @@ module
 
 public import Peixoto2014Hierarchical.Model
 public import Peixoto2014Hierarchical.External.Peixoto2013.DescriptionLength
-public import Peixoto2014Hierarchical.Basic.Combinatorics.Enumerative.Labellings
 public import Peixoto2014Hierarchical.Basic.InformationTheory.MethodOfTypes
 public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
 public import Peixoto2014Hierarchical.Basic.Probability.Distributions.PoissonEntropy
+public import NetworkScience.ForMathlib.Probability.PoissonSplitting
+public import Mathlib.Data.Sym.NatCard
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Order.Filter.AtTopBot.Basic
@@ -33,20 +34,18 @@ open Finset Hierarchy Filter Topology
 block sizes is `((B_l, B_{l-1}))`": the vectors of `B` block sizes summing to `M`. -/
 theorem card_sizeVectors (B M : ℕ) :
     Nat.card {k : Fin B → ℕ // ∑ r, k r = M} = B.multichoose M := by
-  rw [Fintype.card_vectors_sum_eq, Fintype.card_fin]
+  rw [← Nat.card_congr (Sym.equivNatSumOfFintype (Fin B) M), Sym.natCard_sym_eq_multichoose,
+    Nat.card_fin]
 
 /-- **Section II.B** (`peixoto2014-hierarchical:c:partition-count`): "the total number of
 partitions with the same block sizes `{n_r}` is `B_{l-1}! / ∏_r n_r!`". -/
 theorem card_labellings_of_sizes (M B : ℕ) (k : Fin B → ℕ) (hk : ∑ r, k r = M) :
     #(univ.filter fun b : Fin M → Fin B => blockSizes b = k) * ∏ r, (k r).factorial =
       M.factorial := by
-  have h := Fintype.card_labellings_fibres_mul_prod_factorial (α := Fin M) k
-    (by rw [hk, Fintype.card_fin])
-  rw [Fintype.card_fin] at h
-  rw [← h]
-  congr 3
-  ext b
-  simp [blockSizes, funext_iff]
+  have h := ProbabilityTheory.card_countVec_eq M k
+  rw [ite_eq_left hk] at h
+  rw [← hk, ← Nat.multinomial_spec, mul_comm, hk]
+  exact congrArg _ h
 
 /-- **Eq. (7)** (`peixoto2014-hierarchical:eq:dli`): the partition description length is the
 logarithm of the number of vectors of block sizes times the number of partitions with the sizes

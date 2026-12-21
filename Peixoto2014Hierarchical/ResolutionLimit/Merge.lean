@@ -1,7 +1,8 @@
 module
 
-public import Peixoto2014Hierarchical.ModelSelection
+public import Peixoto2014Hierarchical.AppendixA
 public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Analysis.SpecialFunctions.Choose
 
 /-! # Section II.B.1: merging two small isolated blocks
 
@@ -44,10 +45,6 @@ open Finset Hierarchy Filter Topology
 
 /-! ### Multisets and binomial coefficients -/
 
-/-- `((K, E)) ≥ 1` for `K ≥ 1`. -/
-theorem merge_multichoose_pos {K E : ℕ} (hK : 1 ≤ K) : 0 < K.multichoose E := by
-  rw [Nat.multichoose_eq]; exact Nat.choose_pos (by omega)
-
 /-- `((K, E + 1)) (E + 1) = ((K, E)) (K + E)`. -/
 theorem merge_multichoose_succ_mul (K E : ℕ) :
     K.multichoose (E + 1) * (E + 1) = K.multichoose E * (K + E) := by
@@ -74,8 +71,10 @@ theorem merge_log_multichoose_sub (B M : ℕ) :
   have h : ((B + 1).multichoose M : ℝ) * ((M : ℝ) + B + 1) =
       ((B + 2).multichoose M : ℝ) * ((B : ℝ) + 1) := by
     exact_mod_cast merge_multichoose_succ_left B M
-  have h1 : (0 : ℝ) < (B + 1).multichoose M := by exact_mod_cast merge_multichoose_pos (by omega)
-  have h2 : (0 : ℝ) < (B + 2).multichoose M := by exact_mod_cast merge_multichoose_pos (by omega)
+  have h1 : (0 : ℝ) < (B + 1).multichoose M := by
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
+  have h2 : (0 : ℝ) < (B + 2).multichoose M := by
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
   have := congrArg Real.log h
   rw [Real.log_mul h1.ne' (by positivity), Real.log_mul h2.ne' (by positivity)] at this
   linarith
@@ -87,8 +86,10 @@ theorem merge_log_multichoose_succ {K : ℕ} (hK : 1 ≤ K) (E : ℕ) :
   have h : (K.multichoose (E + 1) : ℝ) * ((E : ℝ) + 1) =
       (K.multichoose E : ℝ) * ((K : ℝ) + E) := by
     exact_mod_cast merge_multichoose_succ_mul K E
-  have h1 : (0 : ℝ) < K.multichoose (E + 1) := by exact_mod_cast merge_multichoose_pos hK
-  have h2 : (0 : ℝ) < K.multichoose E := by exact_mod_cast merge_multichoose_pos hK
+  have h1 : (0 : ℝ) < K.multichoose (E + 1) := by
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
+  have h2 : (0 : ℝ) < K.multichoose E := by
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
   have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
   have := congrArg Real.log h
   rw [Real.log_mul h1.ne' (by positivity), Real.log_mul h2.ne' (by positivity)] at this
@@ -113,12 +114,6 @@ theorem merge_log_choose_two_mul (n : ℕ) :
   have hf : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n
   rw [← h', Real.log_mul (by positivity) hf.ne', Real.log_mul hc.ne' hf.ne']
   ring
-
-/-- `ln (n + 1)! = ln(n + 1) + ln n!`. -/
-theorem merge_log_factorial_succ (n : ℕ) :
-    Real.log (n + 1).factorial = Real.log ((n : ℝ) + 1) + Real.log n.factorial := by
-  rw [Nat.factorial_succ]; push_cast
-  exact Real.log_mul (by positivity) (by exact_mod_cast (Nat.factorial_pos n).ne')
 
 /-! ### The labelling `mergeLast` -/
 
@@ -152,10 +147,6 @@ theorem merge_filter_last (B : ℕ) :
       {(Fin.last B).castSucc, Fin.last (B + 1)} := by
   ext r; simp [merge_mergeLast_eq_last_iff]
 
-/-- The two small blocks are distinct. -/
-theorem merge_castSucc_last_ne (B : ℕ) : (Fin.last B).castSucc ≠ Fin.last (B + 1) :=
-  (Fin.castSucc_lt_last _).ne
-
 /-- After the merge, a block other than the merged one keeps its size. -/
 theorem merge_blockSizes_castSucc {M B : ℕ} (b : Fin M → Fin (B + 2)) (i : Fin B) :
     blockSizes (mergeLast B ∘ b) i.castSucc = blockSizes b i.castSucc.castSucc := by
@@ -165,7 +156,7 @@ theorem merge_blockSizes_castSucc {M B : ℕ} (b : Fin M → Fin (B + 2)) (i : F
 theorem merge_blockSizes_last {M B : ℕ} (b : Fin M → Fin (B + 2)) :
     blockSizes (mergeLast B ∘ b) (Fin.last B) =
       blockSizes b (Fin.last B).castSucc + blockSizes b (Fin.last (B + 1)) := by
-  rw [blockSizes_comp, merge_filter_last, sum_pair (merge_castSucc_last_ne B)]
+  rw [blockSizes_comp, merge_filter_last, sum_pair ((Fin.castSucc_lt_last (Fin.last B)).ne)]
 
 /-- After the merge, the edge counts between blocks other than the merged one are unchanged. -/
 theorem merge_blockMatrix_castSucc {B : ℕ} (A : Matrix (Fin (B + 2)) (Fin (B + 2)) ℕ)
@@ -180,7 +171,7 @@ theorem merge_blockMatrix_last_last {B : ℕ} (A : Matrix (Fin (B + 2)) (Fin (B 
     blockMatrix A (mergeLast B) (Fin.last B) (Fin.last B) =
       A (Fin.last B).castSucc (Fin.last B).castSucc +
         A (Fin.last (B + 1)) (Fin.last (B + 1)) := by
-  have hne := merge_castSucc_last_ne B
+  have hne := (Fin.castSucc_lt_last (Fin.last B)).ne
   simp only [blockMatrix, merge_filter_last, sum_pair hne]
   rw [hA _ _ hne (Or.inl rfl), hA _ _ hne.symm (Or.inr rfl)]
   ring
@@ -202,42 +193,6 @@ theorem merge_blockMatrix_last_ne {B : ℕ} (A : Matrix (Fin (B + 2)) (Fin (B + 
 
 /-! ### Positivity of the counts -/
 
-/-- Between two blocks there are at most `n_r n_s` edges: `e_rs ≤ n_r n_s`. -/
-theorem merge_blockMatrix_le_mul {N B : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
-    (b : Fin N → Fin B) (r s : Fin B) :
-    blockMatrix (G.adjMatrix ℕ) b r s ≤ blockSizes b r * blockSizes b s := by
-  simp only [blockMatrix, blockSizes]
-  calc ∑ i ∈ univ.filter (fun i => b i = r), ∑ j ∈ univ.filter (fun j => b j = s),
-        G.adjMatrix ℕ i j
-      ≤ ∑ i ∈ univ.filter (fun i => b i = r), ∑ j ∈ univ.filter (fun j => b j = s), 1 := by
-        refine sum_le_sum fun i _ => sum_le_sum fun j _ => ?_
-        rw [SimpleGraph.adjMatrix_apply]; split_ifs <;> simp
-    _ = _ := by simp only [sum_const, smul_eq_mul, mul_one]
-
-/-- Inside a block the edge ends number at most `n_r (n_r - 1)`, since the adjacency matrix has a
-zero diagonal: `e_rr ≤ n_r (n_r - 1) = 2 C(n_r, 2)`. -/
-theorem merge_blockMatrix_diag_le {N B : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
-    (b : Fin N → Fin B) (r : Fin B) :
-    blockMatrix (G.adjMatrix ℕ) b r r ≤ blockSizes b r * (blockSizes b r - 1) := by
-  simp only [blockMatrix, blockSizes]
-  set S := univ.filter (fun i => b i = r)
-  calc ∑ i ∈ S, ∑ j ∈ S, G.adjMatrix ℕ i j ≤ ∑ i ∈ S, (#S - 1) := by
-        refine sum_le_sum fun i hi => ?_
-        rw [← sum_erase S (f := fun j => G.adjMatrix ℕ i j) (a := i) (by simp),
-          ← card_erase_of_mem hi, card_eq_sum_ones]
-        refine sum_le_sum fun j _ => ?_
-        rw [SimpleGraph.adjMatrix_apply]; split_ifs <;> simp
-    _ = #S * (#S - 1) := by rw [sum_const, smul_eq_mul]
-
-/-- Every factor of `Ω_t` of the block matrix of a simple graph is at least `1`, so `Ω_t ≥ 1`. -/
-theorem merge_omegaT_pos {N B : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
-    (b : Fin N → Fin B) :
-    0 < omegaT (blockMatrix (G.adjMatrix ℕ) b) (blockSizes b) := by
-  refine Nat.mul_pos (prod_pos fun r _ => prod_pos fun s _ =>
-    Nat.choose_pos (merge_blockMatrix_le_mul G b r s)) (prod_pos fun r _ => Nat.choose_pos ?_)
-  rw [Nat.choose_two_right]
-  exact Nat.div_le_div_right (merge_blockMatrix_diag_le G b r)
-
 /-- A nonzero entry of a block matrix lies between two nonempty blocks. -/
 theorem merge_blockSizes_pos_of_ne_zero {n B : ℕ} (A : Matrix (Fin n) (Fin n) ℕ)
     (c : Fin n → Fin B) {r s : Fin B} (h : blockMatrix A c r s ≠ 0) :
@@ -255,13 +210,14 @@ theorem merge_omegaM_pos {n B : ℕ} (A : Matrix (Fin n) (Fin n) ℕ) (c : Fin n
   · rcases eq_or_ne (blockMatrix A c r s) 0 with h | h
     · rw [h, Nat.multichoose_zero_right]; exact Nat.one_pos
     · obtain ⟨h1, h2⟩ := merge_blockSizes_pos_of_ne_zero A c h
-      exact merge_multichoose_pos
-        (Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega)))
+      exact (Peixoto2012.count_choose_le_multichoose _ _ fun h0 =>
+        absurd h0 (Nat.mul_ne_zero (by omega) (by omega))).1
   · rcases eq_or_ne (blockMatrix A c r r / 2) 0 with h | h
     · rw [h, Nat.multichoose_zero_right]; exact Nat.one_pos
     · have h' : blockMatrix A c r r ≠ 0 := by intro h'; rw [h'] at h; exact h rfl
-      exact merge_multichoose_pos
-        (merge_multichoose_pos (merge_blockSizes_pos_of_ne_zero A c h').1)
+      have h1 := (merge_blockSizes_pos_of_ne_zero A c h').1
+      have h2 := (Peixoto2012.count_choose_le_multichoose (blockSizes c r) 2 (by omega)).1
+      exact (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
 
 /-- `∏_r ∏_{s < r} F r s` is the product over the first `k` blocks times the row of the last. -/
 theorem merge_prod_lower {k : ℕ} (F : Fin (k + 1) → Fin (k + 1) → ℕ) :
@@ -358,8 +314,8 @@ theorem merge_entropyT {M B : ℕ} (G : SimpleGraph (Fin M)) [DecidableRel G.Adj
       entropyT (blockMatrix (G.adjMatrix ℕ) b) (blockSizes b) = mergeEntropy nc ec := by
   have hlast : blockSizes (mergeLast B ∘ b) (Fin.last B) = 2 * nc := by
     rw [merge_blockSizes_last, hsize₁, hsize₂, two_mul]
-  have hpos' := merge_omegaT_pos G (mergeLast B ∘ b)
-  have hpos := merge_omegaT_pos G b
+  have hpos' := appA_omegaT_pos G (mergeLast B ∘ b)
+  have hpos := appA_omegaT_pos G b
   rw [← blockMatrix_comp, merge_omegaT_merged _ (blockSizes b) _ nc ec
     (merge_blockSizes_castSucc b) hlast hint₁ hint₂ hiso] at hpos'
   rw [merge_omegaT_unmerged _ _ nc ec hsize₁ hsize₂ hint₁ hint₂ hiso] at hpos
@@ -403,7 +359,7 @@ theorem merge_blockSizes_mergeLast_castSucc {B : ℕ} (i : Fin B) :
 /-- The merged block holds two blocks before the merge. -/
 theorem merge_blockSizes_mergeLast_last (B : ℕ) :
     blockSizes (mergeLast B) (Fin.last B) = 2 := by
-  rw [blockSizes, merge_filter_last, card_pair (merge_castSucc_last_ne B)]
+  rw [blockSizes, merge_filter_last, card_pair ((Fin.castSucc_lt_last (Fin.last B)).ne)]
 
 /-- Before the merge, a level-1 block other than `B₁` has as many lowest blocks as after. -/
 theorem merge_blockSizes_comp_ne {B B₁ : ℕ} (c : Fin (B + 1) → Fin (B₁ + 1))
@@ -472,7 +428,8 @@ theorem merge_entropyM {M B B₁ : ℕ} (G : SimpleGraph (Fin M)) [DecidableRel 
   simp only [hsz, hdiag, merge_blockSizes_c_last c hc, merge_blockSizes_comp_last c hc]
     at hpos ⊢
   simp only [Nat.multichoose_one, Nat.multichoose_two, mul_one] at hpos ⊢
-  have h3 : (0 : ℝ) < Nat.multichoose 3 ec := by exact_mod_cast merge_multichoose_pos (by omega)
+  have h3 : (0 : ℝ) < Nat.multichoose 3 ec := by
+    exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
   have hpos' : (0 : ℝ) < _ := Nat.cast_pos.2 hpos
   push_cast at hpos' ⊢
   rw [Real.log_mul hpos'.ne' h3.ne']
@@ -517,7 +474,10 @@ theorem merge_partitionDL_one {B B₁ : ℕ} (c : Fin (B + 1) → Fin (B₁ + 1)
     Real.log (blockSizes (c ∘ mergeLast B) t).factorial)]
   simp only [hsz, merge_blockSizes_c_last c hc, merge_blockSizes_comp_last c hc]
   have hm := merge_log_multichoose_succ (K := B₁ + 1) (by omega) (B + 1)
-  have hf := merge_log_factorial_succ (B + 1)
+  have hf : Real.log (B + 1 + 1).factorial = Real.log (B + 1 + 1) + Real.log (B + 1).factorial := by
+    rw [Nat.factorial_succ (B + 1), Nat.cast_mul, Real.log_mul (by positivity) (by positivity)]
+    push_cast
+    rfl
   push_cast at hm hf
   simp only [show B + 1 + 1 = B + 2 by rfl] at hm hf
   rw [hm, hf]
@@ -624,7 +584,7 @@ theorem merge_mergeDelta_sub_lead (B B₁ M nc ec : ℕ) :
     have h : (2 : ℝ) * Nat.multichoose 3 ec = ((ec : ℝ) + 2) * (ec + 1) := by
       exact_mod_cast merge_two_mul_multichoose_three ec
     have h1 : (0 : ℝ) < Nat.multichoose 3 ec := by
-      exact_mod_cast merge_multichoose_pos (by omega)
+      exact_mod_cast (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
     rw [← h, Real.log_mul two_ne_zero h1.ne']
     ring
   simp only [mergeDelta]
@@ -700,30 +660,10 @@ noncomputable def mergeEntropyLimit (ec : ℕ) : ℝ :=
 theorem merge_tendsto_log_choose_sub (j : ℕ) :
     Tendsto (fun m : ℕ => Real.log (m.choose j) - (j * Real.log m - Real.log j.factorial))
       atTop (𝓝 0) := by
-  have hg : Tendsto (fun m : ℕ => (m.descFactorial j : ℝ) / (m : ℝ) ^ j) atTop (𝓝 1) := by
-    have hlow : Tendsto (fun m : ℕ => (((m : ℝ) + 1 - j) / m) ^ j) atTop (𝓝 1) := by
-      have h1 : Tendsto (fun m : ℕ => ((m : ℝ) + 1 - j) / m) atTop (𝓝 1) := by
-        have h := (tendsto_const_div_atTop_nhds_zero_nat (1 - (j : ℝ))).const_add 1
-        rw [add_zero] at h
-        refine h.congr' ?_
-        filter_upwards [eventually_gt_atTop 0] with m hm
-        have hm' : (m : ℝ) ≠ 0 := by exact_mod_cast hm.ne'
-        field_simp
-        ring
-      simpa using h1.pow j
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
-    · filter_upwards [eventually_ge_atTop j, eventually_gt_atTop 0] with m hjm hm
-      have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-      rw [div_pow, div_le_div_iff_of_pos_right (by positivity)]
-      have h1 := Nat.pow_sub_le_descFactorial m j
-      have h2 : ((m + 1 - j : ℕ) : ℝ) = (m : ℝ) + 1 - j := by
-        rw [Nat.cast_sub (by omega)]; push_cast; ring
-      rw [← h2]
-      exact_mod_cast h1
-    · filter_upwards [eventually_gt_atTop 0] with m hm
-      have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-      rw [div_le_one (by positivity)]
-      exact_mod_cast Nat.descFactorial_le_pow m j
+  have hg : Tendsto (fun m : ℕ => (m.descFactorial j : ℝ) / (m : ℝ) ^ j) atTop (𝓝 1) :=
+    (Asymptotics.isEquivalent_iff_tendsto_one <| by
+      filter_upwards [eventually_gt_atTop 0] with m hm
+      positivity).1 (isEquivalent_descFactorial j)
   have hl := hg.log one_ne_zero
   rw [Real.log_one] at hl
   refine hl.congr' ?_
@@ -848,7 +788,8 @@ theorem flatMergeDelta_strictAnti_edges (B M nc : ℕ) :
     StrictAnti (fun E => flatMergeDelta B M E nc) := by
   refine strictAnti_nat_of_succ_lt fun E => ?_
   -- `K₁ = ((B + 1, 2)) < K₂ = ((B + 2, 2))`, and each step in `E` adds `ln(K₁ + E) - ln(K₂ + E)`
-  have hK1 : 1 ≤ (B + 1).multichoose 2 := merge_multichoose_pos (by omega)
+  have hK1 : 1 ≤ (B + 1).multichoose 2 :=
+    (Peixoto2012.count_choose_le_multichoose _ _ (by omega)).1
   have hK : (B + 1).multichoose 2 < (B + 2).multichoose 2 := by
     have : (B + 2).multichoose 2 = (B + 1).multichoose 2 + (B + 2) := by
       simpa using Nat.multichoose_succ_succ (B + 1) 1
