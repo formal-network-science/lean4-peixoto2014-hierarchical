@@ -259,7 +259,7 @@ theorem appA_log_prod_div_pow_eq {ι : Type*} (s : Finset ι) (k : ι → ℕ) :
   refine sum_congr rfl fun i hi => ?_
   rw [Real.log_pow, Real.negMulLog]
   calc (k i : ℝ) * Real.log (k i / (∑ j ∈ s, k j : ℕ))
-      = ((∑ j ∈ s, k j : ℕ) * (k i / (∑ j ∈ s, k j : ℕ))) * Real.log (k i / (∑ j ∈ s, k j : ℕ)) := by
+    = ((∑ j ∈ s, k j : ℕ) * (k i / (∑ j ∈ s, k j : ℕ))) * Real.log (k i / (∑ j ∈ s, k j : ℕ)) := by
         rw [hkM i hi]
     _ = _ := by ring
 
