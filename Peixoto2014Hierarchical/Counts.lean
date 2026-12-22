@@ -2,8 +2,8 @@ module
 
 public import Peixoto2014Hierarchical.Defs
 public import Peixoto2014Hierarchical.Bridges
-public import NetworkScience.Count.Multigraphs
-public import NetworkScience.Count.SimpleGraphs
+public import NetSciSbm.Count.Multigraphs
+public import NetSciSbm.Count.SimpleGraphs
 
 /-! # The ensemble entropies are logarithms of numbers of graphs
 

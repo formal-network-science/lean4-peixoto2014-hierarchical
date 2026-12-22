@@ -84,6 +84,7 @@ PRIVATE = ('notes',)
 # that the manifest pins, so build them in full first (`lake build <Library>`), in CI too. Example:
 # {'<Area>': 'https://github.com/<owner>/lean4-<area>/blob/'}.
 LIBRARIES = {'NetworkScience': 'https://github.com/formal-network-science/lean4-netsci/blob/',
+             'NetSciSbm': 'https://github.com/formal-network-science/lean4-netsci-sbm/blob/',
              'Peixoto2012': 'https://github.com/formal-network-science/lean4-peixoto2012/blob/'}
 # ---------------------------------------------------------------------------------------------
 

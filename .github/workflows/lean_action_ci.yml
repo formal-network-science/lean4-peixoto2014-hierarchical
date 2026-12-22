@@ -32,8 +32,8 @@ jobs:
           | sed 's/^import all //' | sort)
       - name: Build the libraries this repository requires, which the audit imports in full
         run: >-
-          lake build NetworkScience NetSciCommunityDetection Karrer2011 Karrer2011.Solution
-          Peixoto2012 Peixoto2012.Solution
+          lake build NetworkScience NetSciCommunityDetection NetSciSbm MarkovChains
+          Karrer2011 Karrer2011.Solution Peixoto2012 Peixoto2012.Solution
       - name: Audit axioms and dependencies
         run: lake env lean scripts/Audit.lean
       - name: Check that the proofs follow the routes of the paper's proofs

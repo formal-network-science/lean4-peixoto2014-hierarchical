@@ -21,8 +21,8 @@ project:
     the locality of a resize; Bayesian model selection with flat Dirichlet priors, which gives
     exactly the flat description length; the dense integrated likelihood and its asymptotics; the
     variation of information; and the directed counts and closed forms of Appendix C. The counts of
-    graphs with given block counts are proved from the collection's library NetworkScience, and
-    the closed forms of their logarithms from the formalization of Peixoto 2012
+    graphs with given block counts are proved from the library of the block model papers,
+    lean4-netsci-sbm, and the closed forms of their logarithms from the formalization of Peixoto 2012
     (lean4-peixoto2012), except the bound on Eq. (1), which is proved here by Peixoto 2012's
     argument.
 
@@ -222,6 +222,6 @@ alignment:
 
 acknowledgements: >-
   Mathlib (the Beta and Gamma functions, Stirling's formula, the binary entropy, product measures).
-  NetworkScience (the counts of graphs with given block counts, the Dirichlet integral and the
-  network core), and the formalization of Peixoto 2012 (the closed forms of the logarithms of
+  NetworkScience (the Dirichlet integral and the network core), lean4-netsci-sbm (the counts of
+  graphs with given block counts, the method of types), and the formalization of Peixoto 2012 (the closed forms of the logarithms of
   those counts).

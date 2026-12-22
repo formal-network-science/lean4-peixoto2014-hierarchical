@@ -2,8 +2,8 @@ module
 
 public import Peixoto2014Hierarchical.Model
 public import Peixoto2014Hierarchical.External.Peixoto2013.DescriptionLength
-public import Peixoto2014Hierarchical.Basic.InformationTheory.MethodOfTypes
-public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
+public import NetSciSbm.ForMathlib.Combinatorics.MethodOfTypes
+public import NetSciSbm.ForMathlib.Combinatorics.Multichoose
 public import Peixoto2014Hierarchical.Basic.Probability.Distributions.PoissonEntropy
 public import NetworkScience.ForMathlib.Probability.PoissonSplitting
 public import Mathlib.Data.Sym.NatCard

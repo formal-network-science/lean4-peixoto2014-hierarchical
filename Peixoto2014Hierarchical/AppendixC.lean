@@ -3,7 +3,7 @@ module
 public import Peixoto2014Hierarchical.Entropies
 public import Peixoto2014Hierarchical.ModelSelection
 public import Peixoto2014Hierarchical.Counts
-public import NetworkScience.Count.Directed
+public import NetSciSbm.Count.Directed
 
 /-! # Appendix C: directed and undirected networks
 

@@ -53,11 +53,11 @@ The theorems marked ★ are in the Challenge,
 | Eq. (8) | [`partitionDL_bounds`](Peixoto2014Hierarchical/ModelSelection.lean#L87) | `B_{l-1} H ≤ L^l_t ≤ B_{l-1} H + ln ((B_l, B_{l-1}))` |
 | Section II.B | [`sparse_dc_poisson`](Peixoto2014Hierarchical/ModelSelection.lean#L392), [`sparse_dc_eq_sub_kl`](Peixoto2014Hierarchical/ModelSelection.lean#L470) | with Poisson degrees the two models have the same description length; otherwise the degree-corrected one is shorter by `∑_r n_r KL(p^r ‖ Poisson)` |
 | Section II.B.1 ★ | [`descriptionLength_merge`](Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L492), [`mergeDelta_lt_printed`](Peixoto2014Hierarchical/ResolutionLimit/Merge.lean#L550) | the exact change when two small isolated blocks merge, independent of the edges of the rest; the printed expression exceeds it |
-| Eq. (12) ★ | [`printedDL_minimizer_tendsto`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L274) | for Eq. (11), `B* ln N / N → (<k>/2 - 1)(σ - 1)/σ²` |
-| Eqs. (11), (12) ★ | [`regularModelDL_expansion`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L722), [`printedDL_sub_regularModelDL_tendsto`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L801), [`regular_minimizer_theta`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L1187) | the exact expansion of the model description length of the regular hierarchy, which the model terms of Eq. (11) exceed by `σ B ln B + o(B ln B)` for blocks of fixed size, and `B*` between two multiples of `N/ln N` for every average degree above 2 |
+| Eq. (12) ★ | [`printedDL_minimizer_tendsto`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L275) | for Eq. (11), `B* ln N / N → (<k>/2 - 1)(σ - 1)/σ²` |
+| Eqs. (11), (12) ★ | [`regularModelDL_expansion`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L724), [`printedDL_sub_regularModelDL_tendsto`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L803), [`regular_minimizer_theta`](Peixoto2014Hierarchical/ResolutionLimit/Scaling.lean#L1189) | the exact expansion of the model description length of the regular hierarchy, which the model terms of Eq. (11) exceed by `σ B ln B + o(B ln B)` for blocks of fixed size, and `B*` between two multiples of `N/ln N` for every average degree above 2 |
 | Section III ★ | [`Move.reachable_nonincreasing`](Peixoto2014Hierarchical/Algorithm.lean#L103) | resize, insert and delete connect any two complete hierarchies with `B_l ≤ B_{l-1}`, through such hierarchies |
-| Appendix A ★ | [`integratedLikelihood_eq_exp`](Peixoto2014Hierarchical/AppendixA.lean#L1431) | `P(G, {b_i} \| B) = exp(-Σ_{L=1})`: BMS and MDL agree exactly |
-| Eq. (A8) | [`denseIntegratedLikelihood_dense_tendsto`](Peixoto2014Hierarchical/AppendixA.lean#L1118) | in the dense regime the second term is `-((B + 1)/2) ∑ ln n_r` |
+| Appendix A ★ | [`integratedLikelihood_eq_exp`](Peixoto2014Hierarchical/AppendixA.lean#L1462) | `P(G, {b_i} \| B) = exp(-Σ_{L=1})`: BMS and MDL agree exactly |
+| Eq. (A8) | [`denseIntegratedLikelihood_dense_tendsto`](Peixoto2014Hierarchical/AppendixA.lean#L1149) | in the dense regime the second term is `-((B + 1)/2) ∑ ln n_r` |
 
 The claims in running text are listed with their labels in [`paper_routes.tsv`](docs/Peixoto2014Hierarchical/paper_routes.tsv).
 
@@ -86,10 +86,12 @@ where the paper gives one ([`REPORT.md`](docs/Peixoto2014Hierarchical/REPORT.md)
 
 ## Dependencies
 
-- [`NetworkScience`](https://github.com/formal-network-science/lean4-netsci): the counts of graphs
-  with given block counts (Peixoto 2012's, in `NetworkScience.Count`), the count of labellings with
-  given block sizes, the Dirichlet integral over the simplex, and the network core to which the
+- [`NetworkScience`](https://github.com/formal-network-science/lean4-netsci): the count of labellings
+  with given block sizes, the Dirichlet integral over the simplex, and the network core to which the
   definitions of the Challenge are bridged (`Bridges.lean`).
+- [`NetSciSbm`](https://github.com/formal-network-science/lean4-netsci-sbm), the library of the
+  papers on the stochastic block model: the counts of graphs with given block counts (Peixoto
+  2012's), the method of types, and Stirling's bounds.
 - [`Peixoto2012`](https://github.com/formal-network-science/lean4-peixoto2012), the formalization of
   Peixoto 2012: the bounds of a binomial coefficient by the binary entropy, and the closed forms of
   the logarithms of those counts, except the bound on Eq. (1), which is proved here by Peixoto
@@ -119,7 +121,7 @@ lake env lake comparator --config=palomar/Peixoto2014Hierarchical/comparator.jso
 | Path | Contents |
 | --- | --- |
 | [`Peixoto2014Hierarchical/`](Peixoto2014Hierarchical) | the paper's library: `Defs` (the definitions of the Challenge), `Model`, `Counts`, `ModelSelection`, `ResolutionLimit/` (`PlantedPartition`, `Merge`, `Scaling`), `Algorithm`, `Benchmarks`, `Entropies`, `AppendixA`, `AppendixB`, `AppendixC`, `Bridges` |
-| [`Peixoto2014Hierarchical/Basic/`](Peixoto2014Hierarchical/Basic) | general mathematics: the method of types, Stirling's bounds, the Poisson entropy |
+| [`Peixoto2014Hierarchical/Basic/`](Peixoto2014Hierarchical/Basic) | general mathematics: the entropy of the Poisson law |
 | [`Peixoto2014Hierarchical/External/Peixoto2013/`](Peixoto2014Hierarchical/External/Peixoto2013) | the description lengths of Peixoto 2013 that the paper compares with |
 | [`palomar/Peixoto2014Hierarchical/`](palomar/Peixoto2014Hierarchical) | the Palomar submission |
 | [`docs/Peixoto2014Hierarchical/`](docs/Peixoto2014Hierarchical) | the report, the credits, the routes, and [`numerics/`](docs/Peixoto2014Hierarchical/numerics), the computations behind the numbers of finding E1 |

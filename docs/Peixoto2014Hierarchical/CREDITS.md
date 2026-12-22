@@ -79,3 +79,11 @@ Figures, from the commit that completed the report to the commit that completes 
 - main session: about 90 tool calls;
 - model calls: Claude Opus 5.5, and Claude Haiku 5.5 for one web fetch.
 
+## The library of the block model papers (2026-12-21)
+
+The counts of graphs with given block counts moved from the root library to
+[lean4-netsci-sbm](https://github.com/formal-network-science/lean4-netsci-sbm), the library of the
+papers on the stochastic block model. The method of types and the bounds of factorials and of
+multiset coefficients, which several of these papers had proved separately, have one copy there. The
+session that coordinates these papers (Claude Code with Claude Opus 5.6, `claude-opus-5-6`) made
+this library take them from it. The statements of the paper's results did not change.

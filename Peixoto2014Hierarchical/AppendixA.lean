@@ -9,8 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
-public import Peixoto2014Hierarchical.Basic.InformationTheory.MethodOfTypes
-public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
+public import NetSciSbm.ForMathlib.Combinatorics.MethodOfTypes
+public import NetSciSbm.ForMathlib.Analysis.LogFactorial
+public import NetSciSbm.ForMathlib.Combinatorics.Multichoose
 public import Peixoto2012.SimpleGraphs.Standard
 public import Peixoto2012.Multigraphs.Count
 
@@ -233,6 +234,35 @@ theorem appA_mul_log_sub_le {k t M : ℝ} (hk : 0 ≤ k) (ht : 0 < t) (hM : 0 < 
   · simp only [zero_mul, sub_zero]
     positivity
 
+/-- Each factor `(k_i / M)^{k_i}` with `i ∈ s` is positive (it is `1` when `k_i = 0`). -/
+theorem appA_div_sum_pow_pos {ι : Type*} (s : Finset ι) (k : ι → ℕ) {i : ι} (hi : i ∈ s) :
+    0 < ((k i : ℝ) / (∑ j ∈ s, k j : ℕ)) ^ k i := by
+  rcases Nat.eq_zero_or_pos (k i) with h | h
+  · simp [h]
+  · have : k i ≤ ∑ j ∈ s, k j := single_le_sum (fun _ _ => Nat.zero_le _) hi
+    have : (0 : ℝ) < (∑ j ∈ s, k j : ℕ) := by exact_mod_cast h.trans_le this
+    positivity
+
+/-- `ln ∏ (k_i / M)^{k_i} = -M H(k / M)`: the probability of the type `k` under `p = k / M`, for
+one sequence, is `exp(-M H)`. -/
+theorem appA_log_prod_div_pow_eq {ι : Type*} (s : Finset ι) (k : ι → ℕ) :
+    Real.log (∏ i ∈ s, ((k i : ℝ) / (∑ j ∈ s, k j : ℕ)) ^ k i) =
+      -((∑ i ∈ s, k i : ℕ) * ∑ i ∈ s, Real.negMulLog ((k i : ℝ) / (∑ j ∈ s, k j : ℕ))) := by
+  have hkM : ∀ i ∈ s, ((∑ j ∈ s, k j : ℕ) : ℝ) * (k i / (∑ j ∈ s, k j : ℕ)) = k i := by
+    intro i hi
+    rcases eq_or_ne (∑ j ∈ s, k j) 0 with h0 | h0
+    · have : k i = 0 := sum_eq_zero_iff.mp h0 i hi
+      simp [this, h0]
+    · have : ((∑ j ∈ s, k j : ℕ) : ℝ) ≠ 0 := by exact_mod_cast h0
+      field_simp
+  rw [Real.log_prod fun i hi => (appA_div_sum_pow_pos s k hi).ne', mul_sum, ← sum_neg_distrib]
+  refine sum_congr rfl fun i hi => ?_
+  rw [Real.log_pow, Real.negMulLog]
+  calc (k i : ℝ) * Real.log (k i / (∑ j ∈ s, k j : ℕ))
+      = ((∑ j ∈ s, k j : ℕ) * (k i / (∑ j ∈ s, k j : ℕ))) * Real.log (k i / (∑ j ∈ s, k j : ℕ)) := by
+        rw [hkM i hi]
+    _ = _ := by ring
+
 /-- Gibbs' inequality: on the simplex, `∏_i q_i^{m_i}` is largest at `q_i = m_i / ∑ m`. -/
 theorem appA_prod_pow_le_prod_div_pow {ι : Type*} [Fintype ι] (m : ι → ℕ) (q : ι → ℝ)
     (hq : ∀ i, 0 ≤ q i) (hsum : ∑ i, q i ≤ 1) :
@@ -251,9 +281,9 @@ theorem appA_prod_pow_le_prod_div_pow {ι : Type*} [Fintype ι] (m : ι → ℕ)
     · rw [← h, hz i h.symm, pow_zero]; exact one_pos
   have hL : 0 < ∏ i, q i ^ m i := prod_pos fun i _ => hpos i
   have hR' : 0 < ∏ i, ((m i : ℝ) / (∑ j, m j : ℕ)) ^ m i :=
-    prod_pos fun i _ => Finset.div_sum_pow_pos univ m (mem_univ i)
+    prod_pos fun i _ => appA_div_sum_pow_pos univ m (mem_univ i)
   rw [← Real.log_le_log_iff hL hR', Real.log_prod (fun i _ => (hpos i).ne'),
-    Real.log_prod (fun i _ => (Finset.div_sum_pow_pos univ m (mem_univ i)).ne'),
+    Real.log_prod (fun i _ => (appA_div_sum_pow_pos univ m (mem_univ i)).ne'),
     ← sub_nonpos, ← sum_sub_distrib]
   simp_rw [Real.log_pow, ← mul_sub]
   set M : ℝ := ((∑ j, m j : ℕ) : ℝ)
@@ -542,12 +572,13 @@ theorem appA_tendsto_div_of_abs_sub_le {f u g : ℕ → ℝ} {L C : ℝ}
 theorem appA_abs_log_multichoose_sub_le {K E : ℕ} (hK : 1 ≤ K) (hE : 1 ≤ E) :
     |Real.log (K.multichoose E) - ((K - 1 : ℕ) : ℝ) * Real.log E| ≤
       ((K - 1 : ℕ) : ℝ) * Real.log (K + 1) + Real.log (K - 1).factorial := by
-  obtain ⟨h1, h2⟩ := Real.log_multichoose_bounds K E hK
+  obtain ⟨h1, h2⟩ := Real.log_multichoose_bounds hK E
   have hE' : (1 : ℝ) ≤ E := by exact_mod_cast hE
   have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
   have h3 : Real.log E ≤ Real.log (E + 1) := Real.log_le_log (by linarith) (by linarith)
-  have h4 : Real.log (E + K) ≤ Real.log E + Real.log (K + 1) := by
-    rw [← Real.log_mul (by linarith) (by linarith)]
+  have h4 : Real.log ((E + K - 1 : ℕ) : ℝ) ≤ Real.log E + Real.log (K + 1) := by
+    rw [← Real.log_mul (by linarith) (by linarith), Nat.cast_sub (by omega)]
+    push_cast
     exact Real.log_le_log (by linarith) (by nlinarith)
   have h5 : 0 ≤ Real.log (K - 1 : ℕ).factorial := Real.log_natCast_nonneg _
   have h6 : 0 ≤ ((K - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
@@ -559,10 +590,10 @@ theorem appA_abs_log_multichoose_sub_le {K E : ℕ} (hK : 1 ≤ K) (hE : 1 ≤ E
 theorem appA_log_factorial_bounds (n : ℕ) (hn : 1 ≤ n) :
     n * Real.log n - n + Real.log n / 2 ≤ Real.log n.factorial ∧
       Real.log n.factorial ≤ n * Real.log n - n + Real.log n / 2 + 1 := by
-  obtain ⟨h1, h2⟩ := Real.log_factorial_bounds n hn
+  have h1 := Stirling.le_log_factorial_stirling (n := n) (by omega)
   have : 0 ≤ Real.log (2 * Real.pi) / 2 :=
     div_nonneg (Real.log_nonneg (by linarith [Real.two_le_pi])) (by norm_num)
-  exact ⟨by linarith, h2⟩
+  exact ⟨by linarith, Stirling.log_factorial_le_stirling (by omega)⟩
 
 /-- The partition terms of both penalties: for `B` blocks of `m ≥ 1` nodes,
 `ln ((B, B m)) + ln (B m)! - B ln m! - B m ln B = ((B - 1)/2) ln (B m) + O(1)`. -/
@@ -1320,8 +1351,8 @@ theorem sparseLikelihood_max_bounds {N B : ℕ} (G : SimpleGraph (Fin N)) [Decid
     rw [hfac, hfac, hqhat]
     exact mul_le_mul_of_nonneg_left (appA_prod_pow_le_prod_div_pow m q hq hq1.le) hc.le
   · have hP : 0 < ∏ x, ((m x : ℝ) / (∑ j, m j : ℕ)) ^ m x :=
-      prod_pos fun i _ => Finset.div_sum_pow_pos univ m (mem_univ i)
-    have hlogP := Finset.log_prod_div_pow_eq_neg_mul_entropy univ m
+      prod_pos fun i _ => appA_div_sum_pow_pos univ m (mem_univ i)
+    have hlogP := appA_log_prod_div_pow_eq univ m
     have hup := Finset.log_multinomial_le_mul_entropy univ m
     have hlo := Finset.mul_entropy_le_log_multinomial_add univ m
     have hspec : (∏ x, ((m x).factorial : ℝ)) * (Nat.multinomial univ m : ℝ) =

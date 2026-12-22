@@ -1,7 +1,8 @@
 module
 
 public import Peixoto2014Hierarchical.AppendixA
-public import Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
+public import NetSciSbm.ForMathlib.Analysis.LogFactorial
+public import NetSciSbm.ForMathlib.Combinatorics.Multichoose
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Data.Nat.Choose.Cast
@@ -444,7 +445,8 @@ theorem scaling_log_factorial_near (m : ℕ) :
     m * Real.log m - m ≤ Real.log m.factorial ∧ Real.log m.factorial ≤ m * Real.log m := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
-  · obtain ⟨h1, h2⟩ := Real.log_factorial_bounds m hm
+  · have h1 := Stirling.le_log_factorial_stirling hm.ne'
+    have h2 := Stirling.log_factorial_le_stirling hm.ne'
     have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
     have hlog : Real.log m ≤ m - 1 := Real.log_le_sub_one_of_pos (by linarith)
     have hlog0 : 0 ≤ Real.log m := Real.log_natCast_nonneg m
@@ -464,7 +466,7 @@ theorem scaling_log_multichoose_lowest (B n : ℕ) (hB : 1 ≤ B) (hn : 1 ≤ n)
   have hlogBn : Real.log ((B : ℝ) * n) = Real.log B + Real.log n :=
     Real.log_mul (by linarith) (by linarith)
   constructor
-  · obtain ⟨h1, -⟩ := Real.log_multichoose_bounds B (B * n) hB
+  · obtain ⟨h1, -⟩ := Real.log_multichoose_bounds hB (B * n)
     push_cast at h1
     rw [hb] at h1
     have hf : Real.log (B - 1).factorial ≤ (B - 1) * Real.log B := by

@@ -10,11 +10,7 @@ public meta import Lean.DocString
 -- `palomar/` with
 --   { find Peixoto2014Hierarchical -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
-import all NetworkScience.Count.Basic
-import all NetworkScience.Count.Configurations
-import all NetworkScience.Count.Directed
-import all NetworkScience.Count.Multigraphs
-import all NetworkScience.Count.SimpleGraphs
+import all NetworkScience
 import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
 import all NetworkScience.ForMathlib.Combinatorics.ClassCount
@@ -28,6 +24,34 @@ import all NetworkScience.Multigraph.Configuration
 import all NetworkScience.Multigraph.Directed
 import all NetworkScience.Partition.Basic
 import all NetSciCommunityDetection
+import all NetSciSbm
+import all NetSciSbm.Count.Basic
+import all NetSciSbm.Count.Configurations
+import all NetSciSbm.Count.Directed
+import all NetSciSbm.Count.Multigraphs
+import all NetSciSbm.Count.SimpleGraphs
+import all NetSciSbm.ForMathlib.Algebra.OrderedPairs
+import all NetSciSbm.ForMathlib.Analysis.LogFactorial
+import all NetSciSbm.ForMathlib.Combinatorics.Compositions
+import all NetSciSbm.ForMathlib.Combinatorics.MethodOfTypes
+import all NetSciSbm.ForMathlib.Combinatorics.Multichoose
+import all NetSciSbm.ForMathlib.MeasureTheory.DirichletFintype
+import all NetSciSbm.ForMathlib.MeasureTheory.ExpDensity
+import all NetSciSbm.ForMathlib.Topology.HasSumPi
+import all NetSciSbm.Likelihood.Microcanonical
+import all NetSciSbm.Likelihood.Poisson
+import all NetSciSbm.Prior.Partition
+import all NetSciSbm.Prior.Simplex
+import all MarkovChains
+import all MarkovChains.Basic
+import all MarkovChains.Convergence.Basic
+import all MarkovChains.Convergence.Contraction
+import all MarkovChains.LargeNumbers.SecondMoment
+import all MarkovChains.LargeNumbers.TransitionCount
+import all MarkovChains.Period.Basic
+import all MarkovChains.PerronFrobenius.Basic
+import all MarkovChains.Reversible.Basic
+import all MarkovChains.Stationary.Basic
 import all Karrer2011.Basic.Analysis.SpecialFunctions.LogTangent
 import all Karrer2011.Basic.Probability.Gamma
 import all Karrer2011.Basic.Probability.PoissonPi
@@ -74,8 +98,6 @@ import all Peixoto2014Hierarchical.Algorithm
 import all Peixoto2014Hierarchical.AppendixA
 import all Peixoto2014Hierarchical.AppendixB
 import all Peixoto2014Hierarchical.AppendixC
-import all Peixoto2014Hierarchical.Basic.Analysis.SpecialFunctions.LogFactorial
-import all Peixoto2014Hierarchical.Basic.InformationTheory.MethodOfTypes
 import all Peixoto2014Hierarchical.Basic.Probability.Distributions.PoissonEntropy
 import all Peixoto2014Hierarchical.Benchmarks
 import all Peixoto2014Hierarchical.Bridges
@@ -219,13 +241,13 @@ meta def solutionResults : List Name :=
 /-- Lean's standard axioms. -/
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-/-- Whether `m` is a module of the libraries: under the roots `Peixoto2014Hierarchical` (the paper's
-library), `Peixoto2012`, `Karrer2011`,
-library), a paper's Solution, or a library this repository requires. -/
+/-- Whether `m` is a module of the paper's library, its Solution included (the root
+`Peixoto2014Hierarchical`), or of a library that this repository requires beyond Mathlib. -/
 meta def isLibraryModule (m : Name) : Bool :=
   (`Peixoto2014Hierarchical).isPrefixOf m || (`Peixoto2012).isPrefixOf m ||
     (`Karrer2011).isPrefixOf m || (`NetworkScience).isPrefixOf m ||
-    (`NetSciCommunityDetection).isPrefixOf m
+    (`NetSciCommunityDetection).isPrefixOf m || (`NetSciSbm).isPrefixOf m ||
+    (`MarkovChains).isPrefixOf m
 
 /-- The constants declared in the library. -/
 meta def libraryConstants (env : Environment) : NameSet := Id.run do
