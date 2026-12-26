@@ -13,25 +13,25 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "NetworkScience"
 git = "https://github.com/formal-network-science/lean4-netsci"
-rev = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
+rev = "78578cc6543a9511477437727cc330846bf55712"
 
 # The hub of this paper: Community detection.
 [[require]]
 name = "NetSciCommunityDetection"
 git = "https://github.com/formal-network-science/lean4-netsci-community-detection"
-rev = "b7f0ef44effb525bab5de07cbf8169f0895d9a41"
+rev = "20c5372e5ba7ef71f2d73924b7198f3b1c8b997d"
 
 # The library of this paper's family: the stochastic block model.
 [[require]]
 name = "NetSciSbm"
 git = "https://github.com/formal-network-science/lean4-netsci-sbm"
-rev = "67df6ce4e570d1261fe1878b2ca0fa84a6592713"
+rev = "be7214ed6f0260fc6e52d0ed469b43dd8a02f63e"
 
 # Peixoto 2012, which this paper builds on.
 [[require]]
 name = "Peixoto2012"
 git = "https://github.com/formal-network-science/lean4-peixoto2012"
-rev = "3cc24a9f07591f6a3145a044a63b229dfe99e604"
+rev = "ea3e59cc602ca32596e21b12cf3a4fec7716cd3b"
 
 [[require]]
 name = "mathlib"

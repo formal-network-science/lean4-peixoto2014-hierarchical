@@ -171,8 +171,8 @@ private lemma entr_sum_blockPair {B : ℕ} (F : Fin B × Fin B → ℝ) :
 "assuming `n_r ≫ 1`": for the block matrix of a simple graph, the closed form exceeds the exact
 entropy by at most `∑_{r ≥ s} ln(M_rs + 1)` plus the diagonal replacement errors. Proved by the
 argument of Peixoto 2012's Eq. (5), the entropy bounds of each binomial coefficient of
-`Ω_t` (`Real.log_choose_le_mul_binEntropy` and `Real.mul_binEntropy_sub_log_le_log_choose` of the
-formalization of Peixoto 2012), with the diagonal factors `C(C(n_r, 2), e_rr / 2)`
+`Ω_t` (`Real.log_choose_le_mul_binEntropy` and `Real.mul_binEntropy_sub_log_le_log_choose` of
+NetSciSbm), with the diagonal factors `C(C(n_r, 2), e_rr / 2)`
 compared with `(n_r^2 / 2) H_b(e_rr / n_r^2)` directly. Its error term differs from that of
 `Peixoto2012.equation5`: smaller for sparse diagonal blocks, larger for nearly complete ones. -/
 theorem denseEntropyT_sub_entropyT {N B : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]

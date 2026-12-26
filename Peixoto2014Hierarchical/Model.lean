@@ -3,6 +3,8 @@ module
 public import Peixoto2014Hierarchical.Defs
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
+public import NetworkScience.Multigraph.Directed
+public import NetworkScience.Partition.Basic
 
 /-! # Section II.A: the nested model and its entropy
 
@@ -19,50 +21,27 @@ open Finset Hierarchy
 
 variable {n B C : ℕ}
 
-/-- Summing over the blocks `r` of label `t` under `c`, then over the nodes of block `r`, is
-summing over the nodes of label `t` under `c ∘ b`. -/
-theorem sum_fiber_fiber {M : Type*} [AddCommMonoid M] (b : Fin n → Fin B) (c : Fin B → Fin C)
-    (t : Fin C) (f : Fin n → M) :
-    ∑ r ∈ univ.filter (fun r => c r = t), ∑ i ∈ univ.filter (fun i => b i = r), f i =
-      ∑ i ∈ univ.filter (fun i => (c ∘ b) i = t), f i := by
-  rw [sum_fiberwise_eq_sum_filter]
-  congr 1
-  ext i; simp
-
 /-- Aggregating twice is aggregating once by the composite labelling: the edge counts of level
 `l + 1` are the block matrix of those of level `l`. -/
 theorem blockMatrix_comp (A : Matrix (Fin n) (Fin n) ℕ) (b : Fin n → Fin B) (c : Fin B → Fin C) :
     blockMatrix (blockMatrix A b) c = blockMatrix A (c ∘ b) := by
   ext t u
-  simp only [blockMatrix]
-  rw [← sum_fiber_fiber b c t]
-  refine sum_congr rfl fun r _ => ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun i _ => sum_fiber_fiber b c u (fun j => A i j)
+  exact (NetworkScience.Multigraph.Directed.blockEdges_comp ⟨A⟩ b c t u).symm
 
 /-- The block sizes of the composite labelling are the sums of the block sizes. -/
 theorem blockSizes_comp (b : Fin n → Fin B) (c : Fin B → Fin C) (t : Fin C) :
-    blockSizes (c ∘ b) t = ∑ r ∈ univ.filter (fun r => c r = t), blockSizes b r := by
-  simp only [blockSizes, card_eq_sum_ones]
-  rw [sum_fiber_fiber b c t (fun _ => 1)]
+    blockSizes (c ∘ b) t = ∑ r ∈ univ.filter (fun r => c r = t), blockSizes b r :=
+  NetworkScience.blockSize_comp b c t
 
 /-- **Section II.A** (`peixoto2014-hierarchical:c:consistency`), nodes: `∑_r n^l_r = B_{l-1}`. -/
-theorem sum_blockSizes (b : Fin n → Fin B) : ∑ r, blockSizes b r = n := by
-  simp only [blockSizes, card_eq_sum_ones]
-  rw [sum_fiberwise (univ : Finset (Fin n)) b (fun _ => 1)]
-  simp
+theorem sum_blockSizes (b : Fin n → Fin B) : ∑ r, blockSizes b r = n :=
+  (NetworkScience.sum_blockSize b).trans (Fintype.card_fin n)
 
 /-- **Section II.A** (`peixoto2014-hierarchical:c:consistency`), edges: aggregation keeps the
 total, so `∑_rs e^l_rs = ∑_rs e^{l-1}_rs`. -/
 theorem sum_blockMatrix (A : Matrix (Fin n) (Fin n) ℕ) (b : Fin n → Fin B) :
-    ∑ r, ∑ s, blockMatrix A b r s = ∑ i, ∑ j, A i j := by
-  simp only [blockMatrix]
-  have h : ∀ r, ∑ s, ∑ i ∈ univ.filter (fun i => b i = r), ∑ j ∈ univ.filter (fun j => b j = s),
-      A i j = ∑ i ∈ univ.filter (fun i => b i = r), ∑ j, A i j := fun r => by
-    rw [sum_comm]
-    exact sum_congr rfl fun i _ => sum_fiberwise univ b (fun j => A i j)
-  simp_rw [h]
-  exact sum_fiberwise univ b (fun i => ∑ j, A i j)
+    ∑ r, ∑ s, blockMatrix A b r s = ∑ i, ∑ j, A i j :=
+  NetworkScience.Multigraph.Directed.sum_blockOutDegree ⟨A⟩ b
 
 /-- The entries of the adjacency matrix sum to twice the number of edges. -/
 theorem sum_adjMatrix {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :

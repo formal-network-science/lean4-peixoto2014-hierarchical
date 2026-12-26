@@ -88,14 +88,15 @@ where the paper gives one ([`REPORT.md`](docs/Peixoto2014Hierarchical/REPORT.md)
 
 - [`NetworkScience`](https://github.com/formal-network-science/lean4-netsci): the count of labellings
   with given block sizes, the Dirichlet integral over the simplex, and the network core to which the
-  definitions of the Challenge are bridged (`Bridges.lean`).
+  definitions of the Challenge are bridged (`Bridges.lean`), with its sums of block sizes and block
+  counts and their behavior under a coarsening of the partition.
 - [`NetSciSbm`](https://github.com/formal-network-science/lean4-netsci-sbm), the library of the
   papers on the stochastic block model: the counts of graphs with given block counts (Peixoto
-  2012's), the method of types, and Stirling's bounds.
+  2012's), the method of types, the bounds of a binomial coefficient by the binary entropy, and
+  Stirling's bounds.
 - [`Peixoto2012`](https://github.com/formal-network-science/lean4-peixoto2012), the formalization of
-  Peixoto 2012: the bounds of a binomial coefficient by the binary entropy, and the closed forms of
-  the logarithms of those counts, except the bound on Eq. (1), which is proved here by Peixoto
-  2012's argument.
+  Peixoto 2012: the closed forms of the logarithms of those counts, except the bound on Eq. (1),
+  which is proved here by Peixoto 2012's argument.
 
 ## Building
 
